@@ -18,41 +18,6 @@ function navigate(pageId) {
     window.location.hash = pageId;
 }
 
-// NIXIE TUBE ENGINE
-function createNixie(containerId, value) {
-    const container = document.getElementById(containerId);
-    if (!container) return;
-    
-    container.innerHTML = '';
-    const strValue = String(value);
-    
-    for (let char of strValue) {
-        const tube = document.createElement('div');
-        tube.className = 'nixie-tube';
-        
-        const span = document.createElement('span');
-        span.className = 'nixie-char';
-        span.innerText = char === '.' ? '·' : char;
-        
-        const mesh = document.createElement('div');
-        mesh.className = 'nixie-mesh';
-        
-        tube.appendChild(span);
-        tube.appendChild(mesh);
-        container.appendChild(tube);
-    }
-}
-
-function updateNixieClocks() {
-    const now = new Date();
-    // Stardate calculation
-    const sd = (now.getFullYear() - 1900) * 1000 + (now.getMonth() * 80) + (now.getDate() * 2.5);
-    const formatted = sd.toFixed(1);
-    
-    createNixie('nixie-stardate', formatted);
-    createNixie('footer-stardate-nixie', formatted);
-}
-
 // Dynamic Project Loading
 async function loadProjects() {
     try {
@@ -87,7 +52,7 @@ async function loadProjects() {
                             </div>
                             <div class="text-right">
                                 <span class="text-[12px] text-zinc-600 font-bold block uppercase tracking-widest">Serial: ${index + 1}0${index + 1}-${serialSuffix}</span>
-                                <div class="w-5 h-5 rounded-full mt-4 shadow-[0_0_20px_rgba(0,255,0,0.3)]" style="background: ${project.color.includes('released') ? '#44ff44' : '#ff7700'}"></div>
+                                <div class="w-5 h-5 rounded-full mt-4 shadow-[0_0_20px_rgba(0,255,0,0.3)]" style="background: ${project.statusClass === 'status-released' ? '#44ff44' : '#ff7700'}"></div>
                             </div>
                         </div>
                         <h4 class="text-4xl text-white font-black mb-6 tracking-tighter uppercase">${project.name}</h4>

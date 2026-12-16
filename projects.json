@@ -31,7 +31,7 @@
       "description": "Bespoke guitar effects and signal processors. Analog souls with digital precision. Enclosures currently in fabrication.",
       "tags": ["ANALOG CIRCUITS", "TEENY MCU"],
       "color": "violet-400",
-      "action": "navigate('pedals')"
+      "action": "navigate('home')"
     },
     {
       "id": "omni",
@@ -42,7 +42,7 @@
       "description": "Expanding the sonic range of the OM-84 and OM-36. MIDI implementation, CV control, and custom filter stacks.",
       "tags": ["RETRO-FIT", "MIDI EXPANSION"],
       "color": "pink-400",
-      "action": "navigate('omni')"
+      "action": "navigate('archive')"
     },
     {
       "id": "archive",
@@ -64,7 +64,7 @@
       "description": "Professional audio workflow automation and plugin development. Experts in intelligent audio riding and high-precision signal processing.",
       "tags": ["RAIDERPRO", "WORKFLOW AUTOMATION"],
       "color": "indigo-400",
-      "action": "window.open('https://casaoccidente.com/en-lang', '_blank')"
+      "action": "window.open('https://casaoccidente.com', '_blank')"
     }
   ]
 }

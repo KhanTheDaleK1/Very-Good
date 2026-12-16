@@ -26,13 +26,14 @@ Professional-grade multi-head tape delay plugin for macOS, Linux, and Windows. B
 - **Testing:**
   ```bash
   cd Tape-Echo
-  cmake -B build_tests -DBUILD_TESTS=ON
+  cmake -B build_tests -G Ninja
   cmake --build build_tests --target DSPTests
-  ./build_tests/DSPTests
+  ./build_tests/DSPTests   # All DSP tests passed!
   ```
+  (`DSPTests` is an unconditional CMake target in `Tape-Echo/CMakeLists.txt`; there is no `BUILD_TESTS` option.)
 
 ### 2. Cosmic Rays (`Cosmic-Rays/`)
-Cross-platform AU/VST3/LV2 granular audio processor featuring real-time spectral dispersal and kinematic motion modeling.
+Cross-platform AU/VST3/LV2 granular audio processor featuring real-time spectral dispersal and kinematic motion modeling. Release download: [verygoodideas.gumroad.com/l/Cosmic-Rays](https://verygoodideas.gumroad.com/l/Cosmic-Rays); source: [github.com/KhanTheDaleK1/cosmic-rays](https://github.com/KhanTheDaleK1/cosmic-rays).
 
 ### 3. Omnichord Mods & Awesome Omnichord
 MIDI/CV retrofit services and curated Suzuki Omnichord technical documentation (1981–2024 specifications).
@@ -45,6 +46,7 @@ MIDI/CV retrofit services and curated Suzuki Omnichord technical documentation (
 - `app.js`: Client-side view routing and dynamic project catalog rendering.
 - `projects.json`: Structured project metadata and status entries.
 - `styles.css`: Retro lab terminal styling (`wood-texture`, `mounting-plate`, `crt-bezel`, `phosphor-readout`).
+- `Cosmic-Rays/` and `Tape-Echo/` are **independent nested git repositories** (gitignored in this hub repo; see `.gitignore`). They are published separately: Cosmic-Rays is public, Tape-Echo is private.
 
 ---
 
@@ -53,10 +55,10 @@ MIDI/CV retrofit services and curated Suzuki Omnichord technical documentation (
 ```bash
 python3 -m http.server 8080
 ```
-Open `http://localhost:8080` in your browser.
+Open `http://localhost:8080` in your browser. (`python3 -m http.server` serves the root; `file://` will fail `fetch('projects.json')` due to CORS.)
 
 ---
 
 ## License
 
-MIT License. See individual sub-project directories for license terms.
+This repository's Makefiles/CMake for the site itself are MIT, but the bundled sub-projects carry their own terms: **Tape-Echo is proprietary** (`Tape-Echo/LICENSE.txt`) and **Cosmic-Rays is GPL v3** (`Cosmic-Rays/LICENSE.txt`). Do not assume MIT for plugin binaries.
