@@ -1,64 +1,153 @@
-# Very Good Audio Labs
+# Very Good Designs — Acoustic Engineering Labs
 
-Web portal and project hub for **Very Good Audio Labs** — home of custom audio plugins, analog/digital hardware builds, and Omnichord instrumentation archives.
+Project hub / landing page for **Very Good Designs** (also styled "Very Good
+Audio Labs" in earlier material): multi-head tape delay, a granular
+processing engine, analog hardware labs, and Omnichord archives.
 
----
+Live site: <https://khanthedalek1.github.io/Very-Good/>
 
-## Featured Projects
-
-### 1. Tape Echo (`Tape-Echo/`)
-Professional-grade multi-head tape delay plugin for macOS, Linux, and Windows. Blending the mechanical soul of the **Echo Fix EF-X3** with the classic grit and saturation of the **Roland RE-201**, powered by a high-performance **C++23 / JUCE 8** DSP engine.
-
-- **DSP Architecture:**
-  - **Multi-Head Delay Engine:** Supports up to 20 discrete playback heads with precision smoothing (`LinearSmoothedValue`), physics-modeled Wow & Flutter modulation, and variable motor speed.
-  - **Preamp & Saturation:** Soft-clipping input saturation stage (`tanh`-based vintage warmth).
-  - **3-Band EQ:** High-fidelity Low Shelf (250Hz), Mid Peak (1kHz), and High Shelf (4kHz) filters.
-  - **Spring Reverb:** Authentic spring tank simulation with dedicated volume and width controls.
-- **UI & Physics Engine:**
-  - **Loose Tape Physics:** Real-time tape chamber visualization powered by a Mass-Spring-Damper (Verlet) physics engine.
-  - **Hardware Acceleration:** Native Metal (macOS) and Direct2D (Windows) rendering pipelines.
-- **Build Instructions (JUCE 8 / CMake):**
-  ```bash
-  cd Tape-Echo
-  cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-  cmake --build build --config Release
-  ```
-- **Testing:**
-  ```bash
-  cd Tape-Echo
-  cmake -B build_tests -G Ninja
-  cmake --build build_tests --target DSPTests
-  ./build_tests/DSPTests   # All DSP tests passed!
-  ```
-  (`DSPTests` is an unconditional CMake target in `Tape-Echo/CMakeLists.txt`; there is no `BUILD_TESTS` option.)
-
-### 2. Cosmic Rays (`Cosmic-Rays/`)
-Cross-platform AU/VST3/LV2 granular audio processor featuring real-time spectral dispersal and kinematic motion modeling. Release download: [verygoodideas.gumroad.com/l/Cosmic-Rays](https://verygoodideas.gumroad.com/l/Cosmic-Rays); source: [github.com/KhanTheDaleK1/cosmic-rays](https://github.com/KhanTheDaleK1/cosmic-rays).
-
-### 3. Omnichord Mods & Awesome Omnichord
-MIDI/CV retrofit services and curated Suzuki Omnichord technical documentation (1981–2024 specifications).
+This repository is a **static site only** — `index.html`, `app.js`,
+`projects.json`, and `styles.css`, with no build step or package manifest.
+The actual plugins live in the separate, nested repositories described
+below; they are not part of this hub's deploy (GitHub Pages serves the
+hub root).
 
 ---
 
-## Repository Structure
+## How the hub works
 
-- `index.html`: CRT-styled lab dashboard shell and project viewer.
-- `app.js`: Client-side view routing and dynamic project catalog rendering.
-- `projects.json`: Structured project metadata and status entries.
-- `styles.css`: Retro lab terminal styling (`wood-texture`, `mounting-plate`, `crt-bezel`, `phosphor-readout`).
-- `Cosmic-Rays/` and `Tape-Echo/` are **independent nested git repositories** (gitignored in this hub repo; see `.gitignore`). They are published separately: Cosmic-Rays is public, Tape-Echo is private.
+### Views & hash routing (`index.html` + `app.js`)
+
+- Five CRT "views" — `home`, `cosmic`, `echo`, `archive`, `partners` —
+  implemented as `.page-view` sections inside `#main-screen`, toggled by
+  the `active` class. Nav buttons (`data-id`) in the walnut header switch
+  views; there are **no inline event handlers** — all binding is via
+  `addEventListener` in `app.js`.
+- `VALID_VIEWS = ['home', 'cosmic', 'echo', 'archive', 'partners']` in
+  `app.js` is the allowlist: `navigate(pageId)` falls back to `home` for
+  any unknown or missing id, and sets `aria-current="page"` on the active
+  nav button.
+- Routing is hash-based (`#cosmic`, `#echo`, …). `navigate()` writes the
+  hash, and a `hashchange` listener calls `navigate()` on back/forward
+  navigation, so the browser history works. On load, a deep-linked hash
+  is honoured (with a 100 ms defer); with no hash, `home` is shown.
+
+### Project cards (`#project-grid`, rendered from `projects.json`)
+
+- Cards are built entirely with DOM APIs (`createElement` / `textContent`)
+  in `loadProjects()` — no `innerHTML` parsing of JSON data, so project
+  fields are treated as plain text. There are no inline `onclick`
+  attributes.
+- Each card in `projects.json` carries plain fields: `id`, `name`,
+  `status`, `statusClass` (`status-released` / `status-dev`), `version`,
+  `description`, `tags`, `color`, plus **one** destination field:
+  - `view` — an internal hub view to navigate to (`cosmic`, `echo`,
+    `home`, `archive`), or
+  - `url` — an external `https://` (or `http://`) link opened in a new tab
+    with `noopener`.
+  A `PROJECT_VIEWS` id→view map in `app.js` remains as a fallback for
+  entries without a `view` field.
+- The card header displays the project's `status` text, coloured green
+  (`#44ff44`) for released, orange (`#ff7700`) for under-construction.
+- The Nixie-tube action display is an accessible button
+  (`role="button"`, `tabindex="0"`, Enter/Space activation, `aria-label`).
+- If `fetch('projects.json')` fails (network error, non-OK status,
+  invalid JSON), an error card (`SYSTEM_FAILURE`) is rendered with a
+  **RETRY_INIT** button that re-runs `loadProjects()`.
+
+### Animation guards
+
+- The CRT oscilloscope (`#oscilloscope`, canvas) and the VU-meter needles
+  (`#needle-l` / `#needle-r`) both pause when the tab is hidden
+  (`document.hidden` + `visibilitychange`) and when the user prefers
+  reduced motion (`prefers-reduced-motion` media query, including live
+  `change` events). Animations resume only when visible and motion is
+  allowed.
+
+### Styling: Tailwind CDN (honest note)
+
+- Layout utilities come from the **Tailwind CDN play script**
+  (`https://cdn.tailwindcss.com` in `index.html`). This is intentionally
+  kept as-is for this static hub, but note the trade-offs: the CDN build
+  compiles classes in the browser at runtime, warns in the console that
+  it is not for production, and requires network access — the page is
+  unstyled if the CDN or Google Fonts (`styles.css` `@import`) cannot be
+  reached. A future upgrade path is a precompiled Tailwind build (or
+  plain CSS) committed as a static asset; nothing in the markup depends
+  on the CDN beyond utility classes.
+- Custom styling lives in `styles.css` (walnut texture, mounting plate,
+  CRT bezel, phosphor readout, Nixie tubes, VU paper).
+
+### Favicon
+
+- `index.html` declares an inline SVG data-URI favicon (a walnut square
+  with "VGD"), so no `favicon.ico` request 404s and no binary asset is
+  needed.
 
 ---
 
-## Local Preview
+## Repository structure
+
+| Path | What it is |
+| --- | --- |
+| `index.html` | Page shell: header/nav, five CRT views, `#project-grid`, footer. |
+| `app.js` | `VALID_VIEWS` hash router, DOM-API project rendering, oscilloscope + VU animation with visibility/reduced-motion guards. |
+| `projects.json` | Project catalog: 6 entries with `view` or `url` destinations and displayed `status`. |
+| `styles.css` | Retro lab styling (wood texture, CRT, Nixie, VU meter). |
+| `Tape-Echo/`, `Cosmic-Rays/` | **Independent nested git repositories, gitignored here** (see `.gitignore`). Not committed to this hub repo and not deployed by its GitHub Pages build. |
+
+---
+
+## Nested projects (separate repos — do not edit from here)
+
+### Tape Echo — `Tape-Echo/` (private: `KhanTheDaleK1/Tape-echo-project`)
+
+Professional-grade multi-head tape delay plugin for macOS, Linux, and
+Windows: up to 20 playback heads, mass-spring-damper (Verlet) loose-tape
+physics, `tanh` preamp saturation, 3-band EQ, and spring-reverb
+simulation, in a C++23 / JUCE 8 DSP engine.
+
+- Build & test instructions live in `Tape-Echo/README.md` (CMake/Ninja,
+  `DSPTests` target).
+- **CI note (honest):** Tape-Echo's GitHub Actions runs currently fail at
+  `startup_failure` (0s, before any job starts) because the GitHub
+  account is billing-locked. That is an account/billing issue, not a code
+  defect, and it is **not** claimed here that Tape-Echo CI passes. Local
+  CMake builds/tests are unaffected.
+
+### Cosmic Rays — `Cosmic-Rays/` (public: `KhanTheDaleK1/cosmic-rays`)
+
+Cross-platform AU/VST3/LV2 granular audio processor with real-time
+spectral dispersal and kinematic motion modeling.
+
+- Release download: [verygoodideas.gumroad.com/l/Cosmic-Rays](https://verygoodideas.gumroad.com/l/Cosmic-Rays)
+- Source: [github.com/KhanTheDaleK1/cosmic-rays](https://github.com/KhanTheDaleK1/cosmic-rays)
+
+### Omnichord archive & partners
+
+- Awesome Omnichord (curated Suzuki Omnichord specs/repair docs):
+  <https://khanthedalek1.github.io/Awesome-Omichord/> — note the
+  historical single-'h' spelling in the URL.
+- Casa Occidente (Western House / RaiderPro partner):
+  <https://casaoccidente.com>
+
+---
+
+## Local preview
+
+Serve over HTTP — `fetch('projects.json')` will not work from `file://`
+due to CORS:
 
 ```bash
 python3 -m http.server 8080
+# open http://localhost:8080
 ```
-Open `http://localhost:8080` in your browser. (`python3 -m http.server` serves the root; `file://` will fail `fetch('projects.json')` due to CORS.)
 
 ---
 
 ## License
 
-This repository's Makefiles/CMake for the site itself are MIT, but the bundled sub-projects carry their own terms: **Tape-Echo is proprietary** (`Tape-Echo/LICENSE.txt`) and **Cosmic-Rays is GPL v3** (`Cosmic-Rays/LICENSE.txt`). Do not assume MIT for plugin binaries.
+This hub (static site files) is MIT. The nested projects carry their own
+terms: **Tape-Echo is proprietary** (`Tape-Echo/LICENSE.txt`) and
+**Cosmic-Rays is GPL v3** (`Cosmic-Rays/LICENSE.txt`). Do not assume MIT
+for plugin binaries.
