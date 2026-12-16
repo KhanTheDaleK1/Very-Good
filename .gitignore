@@ -5,3 +5,21 @@ build/
 dist/
 Cosmic-Rays/
 Tape-Echo/
+
+# Secrets & local credentials (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+certs/
+*.token
+*token*.json
+*secret*.json
+hoard_backup*.json
+Work/
+.tmp/
+*.log
