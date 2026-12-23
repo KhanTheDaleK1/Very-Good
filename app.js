@@ -228,12 +228,19 @@ function initOscilloscope() {
     window.addEventListener('resize', resize);
     resize();
 
-    let offset = 0;
+    let frameCount = 0;
+    const isMobile = window.innerWidth < 768;
     function drawWave() {
         if (!shouldAnimate()) {
             rafId = null;
             return;
         }
+        
+        if (isMobile && frameCount++ % 2 !== 0) {
+            rafId = requestAnimationFrame(drawWave);
+            return;
+        }
+
         ctx.clearRect(0, 0, width, height);
 
         // Grid
@@ -309,7 +316,8 @@ function animateVU() {
         const base = Math.sin(Date.now() * 0.005) * 8;
         nl.style.transform = `rotate(${base + 45 + Math.random() * 12 - 60}deg)`;
         nr.style.transform = `rotate(${base + 45 + Math.random() * 12 - 60}deg)`;
-        timerId = setTimeout(tick, 110);
+        const delay = window.innerWidth < 768 ? 200 : 110;
+        timerId = setTimeout(tick, delay);
     }
 
     function start() {

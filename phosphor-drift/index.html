@@ -85,8 +85,14 @@
           if (!canvas) return;
           const ctx = canvas.getContext('2d');
           let phase = 0;
-          function draw() {
-            const xr = parseFloat(document.getElementById('pd-xr').value);
+          const isMobile = window.innerWidth <= 768;
+            let frameCount = 0;
+            function draw() {
+              if (isMobile && frameCount++ % 2 !== 0) {
+                requestAnimationFrame(draw);
+                return;
+              }
+              const xr = parseFloat(document.getElementById('pd-xr').value);
             const yr = parseFloat(document.getElementById('pd-yr').value);
             const sp = parseFloat(document.getElementById('pd-sp').value) / 10;
             const pe = parseFloat(document.getElementById('pd-pe').value) / 100;
@@ -108,7 +114,7 @@
             ctx.shadowBlur = 10;
             ctx.lineWidth = 2;
             ctx.beginPath();
-            const steps = 420;
+            const steps = isMobile ? 210 : 420;
             for (let i = 0; i <= steps; i++) {
               const t = (i / steps) * Math.PI * 2;
               const x = w * 0.5 + Math.sin(xr * t + phase) * (w * 0.36);
@@ -126,7 +132,7 @@
     </div>
 
     <div class="shot" style="margin:26px 0;">
-      <img src="../assets/phosphor_drift.png?v=20261223c" alt="Phosphor Drift Vector 434 X-Y oscilloscope plugin UI">
+      <img src="../assets/phosphor_drift.png?v=20261223e" alt="Phosphor Drift Vector 434 X-Y oscilloscope plugin UI">
     </div>
 
     <div class="grid-2">
