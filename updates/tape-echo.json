@@ -1,6 +1,6 @@
 {
   "plugin": "Tape Echo",
-  "version": "23.12.2026-0923",
+  "version": "23.12.2026-0929",
   "url": "https://verygood.beechem.dev/tape-echo",
-  "notes": "1970s brushed-chrome pots, clean header layout, relocated VU meter and TO PHOSPHOR 1/4\" jack, spring tank reverb, Lagrange3rd tape interpolation, Tape Age, Factory Presets, Dymo labels, Ko-fi tip, and Bug Report."
+  "notes": "Real-time magnetic signal trace along the tape loop, 1970s brushed-chrome pots, clean header layout, relocated VU meter and TO PHOSPHOR 1/4\" jack, spring tank reverb, Lagrange3rd tape interpolation, Tape Age, Factory Presets, Dymo labels, Ko-fi tip, and Bug Report."
 }
