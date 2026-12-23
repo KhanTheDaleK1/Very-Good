@@ -1,6 +1,6 @@
 {
   "plugin": "Tape Echo",
-  "version": "23.12.2026-1030",
+  "version": "23.12.2026-1034",
   "url": "https://beechem.dev/very-good/tape-echo",
-  "notes": "Larger centered embossed Very Good Acoustic Labs crest with halogen-flickering orange/green filter inserts, center-left DC drive motor + belt, 1970s 3D beveled push-buttons, walnut woodgrain & brushed-steel faceplate, 0.10x-4.00x SPEED, true 10s loop return, and real-time magnetic signal trace."
+  "notes": "Physically accurate CW/CCW roller directions, matched linear belt/tape surface speed, pinch roller sandwiching tape against capstan, larger centered embossed Very Good Acoustic Labs crest, 1970s 3D push-buttons, walnut woodgrain & brushed-steel faceplate, 0.10x-4.00x SPEED, and true 10s loop return."
 }
