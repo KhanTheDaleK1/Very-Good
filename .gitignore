@@ -5,6 +5,8 @@ build/
 dist/
 Cosmic-Rays/
 Tape-Echo/
+Phosphor-Drift-Repo/
+One-Ring-Repo/
 
 # Secrets & local credentials (never commit)
 .env

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One Ring — Unified Live Production Suite | Very Good</title>
+  <link rel="stylesheet" href="../vg.css">
+  <style>
+    body { background: #0d1014; color: #f1f5f9; }
+    .ring-card { background: #131820; border: 1px solid #26313d; border-radius: 10px; padding: 22px; }
+    h1 { color: #f59e0b; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../"><span class="brand-pill">VERY GOOD</span><span>ONE RING</span></a>
+      <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('is-open')">Menu</button>
+      <div class="nav-links">
+        <a href="../">Suite Hub</a>
+        <a href="../cosmic-rays/">Cosmic Rays</a>
+        <a href="../tape-echo/">Tape Echo</a>
+        <a href="../phosphor-drift/">Phosphor Drift</a>
+        <a class="active" href="./">One Ring</a>
+        <a class="btn btn-primary" style="padding:7px 14px;font-size:13px;" href="https://ko-fi.com/verygooddesigns" target="_blank" rel="noopener">Support / Ko-fi</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <span class="dymo" style="border-color:#f59e0b;color:#fde68a;">OFFLINE-FIRST PRODUCTION SUITE // TAURI v2 · RUST</span>
+    <h1>One Ring</h1>
+    <p class="lead">
+      One unified, offline-first desktop application replacing 4–6 disconnected A/V booth tools—combining
+      front-of-house slides, scripture projection, multi-destination live streaming, digital audio mixing,
+      PTZ camera control, and hardware video switching in one calm window.
+    </p>
+
+    <div class="btn-row">
+      <a class="btn btn-primary" href="https://github.com/KhanTheDaleK1/One-Ring" target="_blank" rel="noopener">View on GitHub</a>
+      <a class="btn btn-secondary" href="https://ko-fi.com/verygooddesigns" target="_blank" rel="noopener">Back on Ko-fi</a>
+    </div>
+
+    <div class="grid-2" style="margin-top:26px;">
+      <div class="ring-card">
+        <span class="dymo">TWO-TIER SAFETY MODEL</span>
+        <h3 style="margin:10px 0 8px;">Show Mode &amp; Engineer Mode</h3>
+        <ul class="spec-list">
+          <li><strong>Volunteer Show Mode:</strong> Distraction-free live cueing for slides, lyrics, scripture lower-thirds, and scene switches</li>
+          <li><strong>PIN-Locked Engineer Mode:</strong> Hardware routing, RTMP destinations, display assignments, and destructive actions stay locked behind an engineer PIN</li>
+          <li><strong>Preview-Only PTZ Lock:</strong> Prevents cameras from moving while live on Program</li>
+          <li><strong>Zero Cloud Lock-In:</strong> Core live service operations run 100% offline with zero recurring subscription</li>
+        </ul>
+      </div>
+      <div class="ring-card">
+        <span class="dymo">UNIFIED BOOTH CONTROL</span>
+        <h3 style="margin:10px 0 8px;">Audio, Video, Broadcast &amp; Slides</h3>
+        <ul class="spec-list">
+          <li><strong>LAN Device Control:</strong> OSC/UDP audio consoles, hardware video switchers, IP video sources, PTZ cameras, and MIDI controllers</li>
+          <li><strong>Multi-Destination Streaming &amp; Recording:</strong> Local FFmpeg capture/remux alongside multi-RTMP broadcast output</li>
+          <li><strong>Clean-Room Architecture:</strong> Zero bundled copyrighted lyrics or Bible text; imports local XML/JSON Bibles or user-keyed APIs</li>
+          <li><strong>Cross-Platform Native:</strong> Built with Tauri v2, Rust, and React/TypeScript for macOS and Windows</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    Very Good Designs · <a href="../">Suite Hub</a> · <a href="https://ko-fi.com/verygooddesigns" target="_blank" rel="noopener">ko-fi.com/verygooddesigns</a>
+  </footer>
+</body>
+</html>
