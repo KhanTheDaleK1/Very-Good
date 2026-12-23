@@ -1,6 +1,6 @@
 {
   "plugin": "Tape Echo",
-  "version": "23.12.2026-1053",
+  "version": "23.12.2026-1107",
   "url": "https://beechem.dev/very-good/tape-echo",
-  "notes": "Oxide tape crackle + post-loop hiss routing (prevents hiss buildup across tape loops; DOLBY NR silences both), subtle halogen shimmer, and TAPE HISS pot."
+  "notes": "TAPE HISS / DOLBY NR pot adjustable in 5% increments, oxide tape crackle + post-loop hiss routing, subtle halogen filament shimmer, and physically matched CW/CCW transport animations."
 }
