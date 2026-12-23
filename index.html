@@ -1,165 +1,102 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Very Good Designs — Acoustic Engineering Labs. Multi-head tape delay, granular processing, and Omnichord archives.">
-    <meta name="color-scheme" content="dark">
-    <title>Very Good Designs | Acoustic Engineering Labs</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23140a05'/%3E%3Ctext x='50%25' y='52' font-size='20' font-weight='900' fill='%23fafafa' text-anchor='middle' font-family='serif' font-style='italic'%3EVGD%3C/text%3E%3C/svg%3E">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Very Good Designs — Vintage Lab &amp; Space-Echo Audio Suite</title>
+  <link rel="stylesheet" href="/very-good/vg.css">
+  <style>
+    body { background: #0c0e11; color: #f1f5f9; }
+    .hero-walnut { border-top: 6px solid #3b2314; }
+    .bundle-box {
+      background: linear-gradient(135deg, #14201d 0%, #101418 100%);
+      border: 1px solid #334155; border-left: 5px solid #f59e0b;
+      border-radius: 10px; padding: 24px; margin: 28px 0;
+    }
+  </style>
 </head>
-<body>
+<body class="hero-walnut">
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/very-good/"><span class="brand-pill">VERY GOOD</span><span>ACOUSTIC LABS</span></a>
+      <div class="nav-links">
+        <a class="active" href="/very-good/">Suite Hub</a>
+        <a href="/cosmic-rays/">Cosmic Rays</a>
+        <a href="/tape-echo/">Tape Echo</a>
+        <a href="/phosphor-drift/">Phosphor Drift</a>
+        <a class="btn btn-primary" style="padding:7px 14px;font-size:13px;" href="https://ko-fi.com/verygooddesigns" target="_blank" rel="noopener">Support / Ko-fi</a>
+      </div>
+    </div>
+  </nav>
 
-    <!-- PRIMARY CHASSIS: RICH WALNUT HEADER -->
-    <header class="wood-texture p-8 sticky top-0 z-[1000] border-b-[8px] border-[#140a05]">
-        <div class="max-w-7xl mx-auto flex flex-col xl:flex-row items-center justify-between gap-10">
-            <div class="flex items-center gap-8">
-                <div class="w-20 h-20 rounded-full border-4 border-zinc-950 bg-black flex items-center justify-center shadow-[0_10px_20px_rgba(0,0,0,0.8)]">
-                    <span class="text-zinc-100 font-black text-3xl italic serif">VGD</span>
-                </div>
-                <div>
-                    <h1 class="text-zinc-50 font-black tracking-tight text-4xl" style="text-shadow: 0 2px 4px rgba(0,0,0,0.5);">Very Good Designs</h1>
-                    <p class="text-[13px] text-zinc-400 font-bold tracking-[0.4em] uppercase opacity-70">Acoustic Engineering Labs // Prototype Division</p>
-                </div>
-            </div>
-            
-            <div class="flex gap-4 items-center">
-                <!-- Navigation Bolted Plate -->
-                <div class="mounting-plate px-8 py-3">
-                    <div class="screw tl" style="--screw-rot: 12deg"></div><div class="screw tr" style="--screw-rot: 85deg"></div>
-                    <div class="screw bl" style="--screw-rot: 140deg"></div><div class="screw br" style="--screw-rot: 200deg"></div>
-                    
-                    <div class="flex">
-                        <div class="relative">
-                            <button class="industrial-rocker active nav-btn" data-id="home">Overview</button>
-                            <div class="filament-glow-under"></div>
-                        </div>
-                        <div class="relative">
-                            <button class="industrial-rocker nav-btn" data-id="cosmic">Processors</button>
-                            <div class="filament-glow-under"></div>
-                        </div>
-                        <div class="relative">
-                            <button class="industrial-rocker nav-btn" data-id="echo">Subsystems</button>
-                            <div class="filament-glow-under"></div>
-                        </div>
-                        <div class="relative">
-                            <button class="industrial-rocker nav-btn" data-id="archive">Archive</button>
-                            <div class="filament-glow-under"></div>
-                        </div>
-                        <div class="relative">
-                            <button class="industrial-rocker nav-btn" data-id="partners">Uplink</button>
-                            <div class="filament-glow-under"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+  <main class="wrap">
+    <span class="dymo">VGYI // UNIFIED AU · VST3 · LV2 · STANDALONE</span>
+    <h1>Vintage Lab DSP built to drive real music — and real CRTs.</h1>
+    <p class="lead">
+      A cohesive trio of cross-platform audio plugins engineered by Very Good Designs:
+      granular clouds, a 20-head mechanical space echo, and a real-time X-Y oscilloscope modulator
+      linked via virtual 1/4&quot; telemetry jacks.
+    </p>
+
+    <div class="chain" aria-label="Signal Chain">
+      <span class="dymo" style="transform:none;">SIGNAL CHAIN</span>
+      <a class="chain-node" href="/cosmic-rays/" style="border-color:#c5b381;color:#fde68a;">1. Cosmic Rays</a>
+      <span class="chain-arrow">→</span>
+      <a class="chain-node" href="/tape-echo/" style="border-color:#10b981;color:#6ee7b7;">2. Tape Echo (20-Head)</a>
+      <span class="chain-arrow">→</span>
+      <a class="chain-node" href="/phosphor-drift/" style="border-color:#22c55e;color:#4ade80;">3. Phosphor Drift</a>
+      <span class="chain-arrow">→</span>
+      <span class="chain-node" style="border-color:#334155;color:#94a3b8;">Tektronix 434 X-Y CRT</span>
+    </div>
+
+    <div class="bundle-box">
+      <span class="dymo" style="background:#78350f;border-color:#f59e0b;">ECOSYSTEM SUITE</span>
+      <h2 style="margin:10px 0 6px;">Back the Very Good Trio on Ko-fi</h2>
+      <p style="margin:0 0 16px;color:#cbd5e1;">
+        Download <strong>Phosphor Drift</strong> free (PWYW), grab <strong>Cosmic Rays v1.0</strong>, or support the full
+        <strong>Cosmic Rays + Tape Echo + Phosphor Drift</strong> ecosystem directly via Ko-fi.
+      </p>
+      <div class="btn-row" style="margin:0;">
+        <a class="btn btn-primary" href="https://ko-fi.com/verygooddesigns" target="_blank" rel="noopener">Support / Get Plugins on Ko-fi</a>
+        <a class="btn btn-secondary" href="https://github.com/KhanTheDaleK1" target="_blank" rel="noopener">GitHub (KhanTheDaleK1)</a>
+      </div>
+    </div>
+
+    <section class="grid-3">
+      <article class="card">
+        <div class="shot"><img src="/very-good/assets/cosmic_rays.png" alt="Cosmic Rays granular processor UI"></div>
+        <span class="dymo">v1.0 RELEASE // GRANULAR</span>
+        <h3 style="margin:4px 0 0;">Cosmic Rays</h3>
+        <p style="margin:0;color:#94a3b8;">80s lab-grade granular cloud &amp; phrase looper with live FFT/pitch scopes, backlit Grain Density VU meter, and TO PHOSPHOR telemetry.</p>
+        <div class="btn-row" style="margin:auto 0 0;">
+          <a class="btn btn-secondary" href="/cosmic-rays/">Explore Cosmic Rays →</a>
         </div>
-    </header>
+      </article>
 
-    <!-- MAIN INTERFACE: THE SCOPE -->
-    <section class="p-10 md:p-20">
-        <div class="max-w-6xl mx-auto">
-            <div class="crt-bezel">
-                <div class="screen-glass" id="main-screen">
-                    <canvas id="oscilloscope" class="absolute inset-0 z-0"></canvas>
-                    
-                    <!-- PHOSPHOR CONTENT -->
-                    <div id="view-home" class="page-view active relative z-10 p-14 phosphor-readout">
-                        <div class="mt-16">
-                            <h2 class="text-7xl md:text-9xl font-black tracking-tighter mb-8">LAB_UNIT_01</h2>
-                            <p class="text-3xl max-w-3xl leading-relaxed serif italic text-green-100">"Tactile precision for unconventional audio signals."</p>
-                            <p class="text-xl mt-8 max-w-2xl opacity-70 leading-relaxed font-medium">> Current focus: Multi-head temporal displacement and high-performance C++23 granular cloud architecture.</p>
-                        </div>
-                    </div>
-
-                    <div id="view-cosmic" class="page-view relative z-10 p-14 phosphor-readout">
-                        <div class="mt-24">
-                            <h2 class="text-8xl font-black mb-6 uppercase">Granular_Storm</h2>
-                            <p class="text-3xl opacity-90">> Real-time spectral dispersal engine. <br>> Native architecture (AU/VST3/LV2).</p>
-                            <div class="mt-16 flex gap-10">
-                                <a href="https://verygoodideas.gumroad.com/l/Cosmic-Rays" target="_blank" rel="noopener" class="px-10 py-5 border-4 border-green-500 bg-green-500/10 text-green-400 font-black text-xl uppercase tracking-widest cursor-pointer hover:bg-green-500 hover:text-black transition-all no-underline">DOWNLOAD_RELEASE</a>
-                                <a href="https://github.com/KhanTheDaleK1/cosmic-rays" target="_blank" rel="noopener" class="px-10 py-5 border-4 border-green-500 text-green-400 font-black text-xl uppercase tracking-widest cursor-pointer hover:bg-green-500 hover:text-black transition-all no-underline">GIT_DATA</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div id="view-echo" class="page-view relative z-10 p-14 phosphor-readout">
-                        <div class="mt-24">
-                            <h2 class="text-8xl font-black mb-6 uppercase">Mechanical_Drift</h2>
-                            <p class="text-3xl opacity-90">> 20-head virtual tape loop architecture. <br>> Mass-spring-damper physics simulation.</p>
-                            <div class="mt-16 flex gap-10">
-                                <span class="px-10 py-5 border-4 border-orange-500 text-orange-500 font-black text-xl uppercase tracking-widest cursor-not-allowed">LAB_ACCESS_ONLY</span>
-                                <a href="https://beechem.dev" target="_blank" rel="noopener" class="px-10 py-5 border-4 border-green-500 text-green-400 font-black text-xl uppercase tracking-widest cursor-pointer hover:bg-green-500 hover:text-black transition-all no-underline">VIEW_SCHEMATICS</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div id="view-archive" class="page-view relative z-10 p-14 phosphor-readout">
-                        <div class="mt-24">
-                            <h2 class="text-8xl font-black mb-6 uppercase">Strumplate_Data</h2>
-                            <p class="text-3xl opacity-90">> Comprehensive Suzuki Omnichord technical vault. <br>> 1981-2024 Specifications.</p>
-                            <div class="mt-16">
-                                <a href="https://khanthedalek1.github.io/Awesome-Omichord/" target="_blank" rel="noopener" class="px-10 py-5 border-4 border-green-500 bg-green-500/10 text-green-400 font-black text-xl uppercase tracking-widest cursor-pointer hover:bg-green-500 hover:text-black transition-all no-underline">LAUNCH_ARCHIVE</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div id="view-partners" class="page-view relative z-10 p-14 phosphor-readout">
-                        <div class="mt-24">
-                            <h2 class="text-8xl font-black mb-6 uppercase">Western_House</h2>
-                            <p class="text-3xl opacity-90">> Professional workflow automation. <br>> Developers of RaiderPro.</p>
-                            <div class="mt-16">
-                                <a href="https://casaoccidente.com" target="_blank" rel="noopener" class="px-10 py-5 border-4 border-indigo-500 text-indigo-400 font-black text-xl uppercase tracking-widest cursor-pointer hover:bg-indigo-500 hover:text-black transition-all no-underline">EXPLORE_ALLIANCE</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      <article class="card">
+        <div class="shot"><img src="/very-good/assets/tape_echo.png" alt="Tape Echo 20-head space echo UI"></div>
+        <span class="dymo">BETA // 20-HEAD SPACE ECHO</span>
+        <h3 style="margin:4px 0 0;">Tape Echo</h3>
+        <p style="margin:0;color:#94a3b8;">RE-201 &amp; EF-X3 inspired mechanical tape deck with 20 draggable play heads, per-head ON/OFF, momentary BRAKE, LOOP HOLD, and BBD Chorus.</p>
+        <div class="btn-row" style="margin:auto 0 0;">
+          <a class="btn btn-secondary" href="/tape-echo/">Explore Tape Echo →</a>
         </div>
+      </article>
+
+      <article class="card">
+        <div class="shot"><img src="/very-good/assets/phosphor_drift.png" alt="Phosphor Drift X-Y oscilloscope modulator UI"></div>
+        <span class="dymo">BETA // TEKTRONIX 434 X-Y</span>
+        <h3 style="margin:4px 0 0;">Phosphor Drift</h3>
+        <p style="margin:0;color:#94a3b8;">Dual-Stereo (4-Out) X-Y vector synthesizer with Vibe Scene Engine, Auto-Note morphing, 3D Cube/Torus, and P31 phosphor preview.</p>
+        <div class="btn-row" style="margin:auto 0 0;">
+          <a class="btn btn-secondary" href="/phosphor-drift/">Explore Phosphor Drift →</a>
+        </div>
+      </article>
     </section>
+  </main>
 
-    <!-- MODULE INVENTORY: RACKMOUNT -->
-    <section class="px-10 py-24 bg-zinc-950/40">
-        <div class="max-w-7xl mx-auto">
-            <header class="flex items-center gap-16 mb-24">
-                <div class="bg-[#111] p-2 border border-zinc-800 rounded-sm flex-1">
-                    <div class="vu-paper shadow-inner"><div class="needle" id="needle-l"></div></div>
-                </div>
-                <h3 class="text-5xl text-zinc-100 font-black tracking-[0.2em] uppercase">Module Inventory</h3>
-                <div class="bg-[#111] p-2 border border-zinc-800 rounded-sm flex-1">
-                    <div class="vu-paper shadow-inner"><div class="needle" id="needle-r"></div></div>
-                </div>
-            </header>
-
-            <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-20 pb-24">
-                <!-- Modules are loaded dynamically via app.js -->
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER TELEMETRY -->
-    <footer class="footer-plate text-center">
-        <div class="max-w-4xl mx-auto">
-            <div class="mb-12 flex justify-center items-center gap-6">
-                <div class="w-14 h-14 bg-zinc-950 border-4 border-zinc-900 flex items-center justify-center text-lg font-black serif italic shadow-2xl">VGD</div>
-                <span class="text-zinc-500 uppercase tracking-[0.6em] text-sm font-black">Very Good Designs</span>
-            </div>
-            
-            <div class="flex flex-col items-center gap-6">
-                <p class="text-[11px] text-zinc-700 tracking-[0.4em] uppercase font-black">Acoustic Engineering Labs // Serial Archive 4501-A</p>
-            </div>
-            
-            <div class="flex justify-center gap-10 mt-12">
-                <a href="https://github.com/KhanTheDaleK1" target="_blank" rel="noopener" class="text-zinc-600 hover:text-green-500 transition-colors mono text-xs tracking-widest uppercase no-underline">GITHUB_UPLINK</a>
-                <a href="https://github.com/KhanTheDaleK1/Very-Good" target="_blank" rel="noopener" class="text-zinc-600 hover:text-green-500 transition-colors mono text-xs tracking-widest uppercase no-underline">CORPORATE_NET</a>
-            </div>
-            
-            <p class="mt-16 text-zinc-900 text-[11px] uppercase font-black tracking-widest">&copy; 2025 Very Good Designs. All signals processed internally.</p>
-        </div>
-    </footer>
-
-    <script src="app.js"></script>
+  <footer>
+    Very Good Designs · Unified AU Manufacturer Code <code>VGYI</code> · <a href="https://ko-fi.com/verygooddesigns" target="_blank" rel="noopener">ko-fi.com/verygooddesigns</a>
+  </footer>
 </body>
 </html>
