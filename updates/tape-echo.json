@@ -1,6 +1,6 @@
 {
   "plugin": "Tape Echo",
-  "version": "23.12.2026-1041",
+  "version": "23.12.2026-1043",
   "url": "https://beechem.dev/very-good/tape-echo",
-  "notes": "Subtle warm halogen filament shimmer across all panel lamps, VU dial, bank bar, and embossed Very Good Acoustic Labs crest."
+  "notes": "Added TAPE HISS / DOLBY NR pot (NOISE_FLOOR), subtle halogen filament shimmer across all panel lamps, physically matched CW/CCW transport animations, and centered embossed Very Good Acoustic Labs crest."
 }
