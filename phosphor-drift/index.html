@@ -6,37 +6,123 @@
   <title>Phosphor Drift — Vector 434 Oscilloscope Modulator | Very Good</title>
   <link rel="stylesheet" href="../vg.css">
   <style>
-    body { background: #0d1014; color: #f1f5f9; }
-    .tek-card { background: #131820; border: 1px solid #26313d; border-radius: 10px; padding: 22px; }
     h1 { color: #4ade80; }
   </style>
 </head>
-<body>
+<body class="theme-lab">
   <nav class="nav">
     <div class="nav-inner">
       <a class="brand" href="../"><span class="brand-pill">VERY GOOD</span><span>PHOSPHOR DRIFT</span></a>
+      <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('is-open')">Menu</button>
       <div class="nav-links">
         <a href="../">Suite Hub</a>
         <a href="../cosmic-rays/">Cosmic Rays</a>
         <a href="../tape-echo/">Tape Echo</a>
         <a class="active" href="./">Phosphor Drift</a>
         <a href="../one-ring/">One Ring</a>
-        <a class="btn btn-primary" style="padding:7px 14px;font-size:13px;" href="https://ko-fi.com/verygooddesigns" target="_blank" rel="noopener">Support / Ko-fi</a>
+        <a class="btn btn-amber" style="padding:7px 14px;font-size:13px;" href="https://ko-fi.com/verygooddesigns" target="_blank" rel="noopener">Support / Ko-fi</a>
       </div>
     </div>
   </nav>
 
   <main class="wrap">
-    <span class="dymo" style="border-color:#22c55e;color:#4ade80;">FREE / PWYW BETA // VECTOR 434</span>
+    <span class="dymo dymo-green"><span class="jewel jewel-green"></span>FREE / PWYW BETA // TEKTRONIX VECTOR 434</span>
     <h1>Phosphor Drift</h1>
     <p class="lead">
-      A real-time X-Y oscilloscope modulator modeled on 1960s/70s Tektronix bench gear—built to turn live
-      guitar, synth, and vocals into crisp Lissajous, 3D wireframes, and Vibe Scenes on an analog Tektronix 434 CRT.
+      A real-time X-Y oscilloscope modulator modeled on 1970s Tektronix bench gear — walnut side cheeks,
+      scuffed brushed-steel faceplate, halogen jewel lamps, and conditioned Dual-Stereo outputs built to drive an
+      analog Tektronix 434 CRT safely from your DAW.
     </p>
+
+    <div class="meta-strip">
+      <span class="meta-chip">Dual-Stereo (2 In → 4 Out)</span>
+      <span class="meta-chip">P31 Phosphor Preview</span>
+      <span class="meta-chip">5 Hz DC-Block CRT Guard</span>
+      <span class="meta-chip">Receives UDP :9000</span>
+    </div>
 
     <div class="btn-row">
       <a class="btn btn-primary" href="https://ko-fi.com/verygooddesigns" target="_blank" rel="noopener">Download / Tip on Ko-fi ($0+ PWYW)</a>
       <a class="btn btn-secondary" href="https://github.com/KhanTheDaleK1/phosphor-drift" target="_blank" rel="noopener">GitHub Repo</a>
+    </div>
+
+    <div class="lab-bench">
+      <span class="dymo dymo-green"><span class="jewel jewel-green"></span>LIVE P31 PHOSPHOR SCOPE SIMULATOR</span>
+      <h3 style="margin:12px 0 6px;">Interactive Tektronix 434 X-Y Beam</h3>
+      <p style="margin:0 0 14px;color:#cbd5e1;">
+        Tweak X/Y Ratios, Phase, and Persistence to preview how Lissajous and vector shapes behave on P31 green phosphor.
+      </p>
+      <div class="crt-canvas-wrap">
+        <canvas id="pd-crt" width="760" height="260" style="width:100%;height:260px;display:block;"></canvas>
+      </div>
+      <div class="lab-controls">
+        <label class="lab-control">
+          X Ratio (<span id="pd-xr-val">3</span>)
+          <input id="pd-xr" type="range" min="1" max="8" value="3" oninput="updatePdLabels()">
+        </label>
+        <label class="lab-control">
+          Y Ratio (<span id="pd-yr-val">2</span>)
+          <input id="pd-yr" type="range" min="1" max="8" value="2" oninput="updatePdLabels()">
+        </label>
+        <label class="lab-control">
+          Drift Speed (<span id="pd-sp-val">1.0</span>x)
+          <input id="pd-sp" type="range" min="0" max="30" value="10" oninput="updatePdLabels()">
+        </label>
+        <label class="lab-control">
+          Persist (<span id="pd-pe-val">82</span>%)
+          <input id="pd-pe" type="range" min="30" max="96" value="82" oninput="updatePdLabels()">
+        </label>
+      </div>
+      <script>
+        function updatePdLabels() {
+          document.getElementById('pd-xr-val').textContent = document.getElementById('pd-xr').value;
+          document.getElementById('pd-yr-val').textContent = document.getElementById('pd-yr').value;
+          document.getElementById('pd-sp-val').textContent = (document.getElementById('pd-sp').value / 10).toFixed(1);
+          document.getElementById('pd-pe-val').textContent = document.getElementById('pd-pe').value;
+        }
+        (function runCRT() {
+          const canvas = document.getElementById('pd-crt');
+          if (!canvas) return;
+          const ctx = canvas.getContext('2d');
+          let phase = 0;
+          function draw() {
+            const xr = parseFloat(document.getElementById('pd-xr').value);
+            const yr = parseFloat(document.getElementById('pd-yr').value);
+            const sp = parseFloat(document.getElementById('pd-sp').value) / 10;
+            const pe = parseFloat(document.getElementById('pd-pe').value) / 100;
+            const w = canvas.width, h = canvas.height;
+            ctx.fillStyle = `rgba(4, 17, 6, ${(1 - pe).toFixed(2)})`;
+            ctx.fillRect(0, 0, w, h);
+
+            ctx.strokeStyle = 'rgba(34, 197, 94, 0.14)';
+            ctx.lineWidth = 1;
+            for (let gx = 0; gx <= w; gx += w / 10) {
+              ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+            }
+            for (let gy = 0; gy <= h; gy += h / 6) {
+              ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+            }
+
+            ctx.strokeStyle = '#4ade80';
+            ctx.shadowColor = '#22c55e';
+            ctx.shadowBlur = 10;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            const steps = 420;
+            for (let i = 0; i <= steps; i++) {
+              const t = (i / steps) * Math.PI * 2;
+              const x = w * 0.5 + Math.sin(xr * t + phase) * (w * 0.36);
+              const y = h * 0.5 + Math.sin(yr * t) * (h * 0.38);
+              if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+            ctx.shadowBlur = 0;
+            phase += 0.018 * sp;
+            requestAnimationFrame(draw);
+          }
+          draw();
+        })();
+      </script>
     </div>
 
     <div class="shot" style="margin:26px 0;">
@@ -44,31 +130,31 @@
     </div>
 
     <div class="grid-2">
-      <div class="tek-card">
-        <span class="dymo">VECTOR SYNTHESIS ENGINE</span>
-        <h3 style="margin:10px 0 8px;">X-Y Modes &amp; Theme Banks</h3>
+      <div class="chassis-panel">
+        <span class="dymo dymo-green">VECTOR SYNTHESIS ENGINE</span>
+        <h3 style="margin:4px 0 0;">X-Y Modes &amp; Theme Banks</h3>
         <ul class="spec-list">
-          <li><strong>Vibe Scene &amp; Auto-Note:</strong> 3-band spectral analysis &amp; YIN pitch tracking morph smoothly between shapes</li>
-          <li><strong>4 Theme Banks:</strong> <code>Auto</code>, <code>Worship</code>, <code>Christmas</code>, and <code>Rock</code> plus Hilbert 90°, Lissajous, 3D Cube, and 3D Torus</li>
-          <li><strong>P31 CRT Preview:</strong> Lock-free SPSC ring buffer renders simulated phosphor persistence at 60 Hz</li>
-          <li><strong>Virtual Patch Jacks:</strong> Receives real-time grain scatter &amp; tape wow/flutter from Cosmic Rays and Tape Echo</li>
+          <li><strong>Vibe Scene &amp; Auto-Note:</strong> 3-band spectral analysis &amp; YIN pitch tracking morph smoothly between shapes.</li>
+          <li><strong>4 Theme Banks:</strong> <code>Auto</code>, <code>Worship</code>, <code>Christmas</code>, and <code>Rock</code> plus Hilbert 90°, Lissajous, 3D Cube, and 3D Torus.</li>
+          <li><strong>P31 CRT Preview:</strong> Lock-free SPSC ring buffer renders simulated phosphor persistence at 60 Hz.</li>
+          <li><strong>Virtual Patch Jacks:</strong> Receives real-time grain scatter &amp; tape wow/flutter from Cosmic Rays and Tape Echo.</li>
         </ul>
       </div>
-      <div class="tek-card">
-        <span class="dymo">TEKTRONIX 434 HARDWARE ROUTING</span>
-        <h3 style="margin:10px 0 8px;">CRT Safety &amp; Bus Layout</h3>
+      <div class="chassis-panel">
+        <span class="dymo dymo-green">TEKTRONIX 434 HARDWARE ROUTING</span>
+        <h3 style="margin:4px 0 0;">CRT Safety &amp; Bus Layout</h3>
         <ul class="spec-list">
-          <li><strong>Dual-Stereo (2 In → 4 Out):</strong> Outputs 1–2 carry your clean studio mix; Outputs 3–4 carry the conditioned X (L) / Y (R) CRT signal</li>
-          <li><strong>Stereo Fallback:</strong> Use the <code>SCOPE MORPH</code> slider on 2-channel hosts</li>
-          <li><strong>Built-In CRT Protection:</strong> 5 Hz DC-blocking high-pass + <code>tanh</code> soft-clipper keeps beam peaks safely inside the graticule</li>
-          <li><strong>Wiring:</strong> Route Interface Outputs 3–4 via balanced/TS-to-BNC cables to Tektronix 434 X (Horiz) and Y (Vert) in X-Y mode</li>
+          <li><strong>Dual-Stereo (2 In → 4 Out):</strong> Outputs 1–2 carry your clean studio mix; Outputs 3–4 carry the conditioned X (L) / Y (R) CRT signal.</li>
+          <li><strong>Stereo Fallback:</strong> Use the <code>SCOPE MORPH</code> slider on 2-channel hosts.</li>
+          <li><strong>Built-In CRT Protection:</strong> 5 Hz DC-blocking high-pass + <code>tanh</code> soft-clipper keeps beam peaks safely inside the graticule.</li>
+          <li><strong>Wiring:</strong> Route Interface Outputs 3–4 via balanced/TS-to-BNC cables to Tektronix 434 X (Horiz) and Y (Vert) in X-Y mode.</li>
         </ul>
       </div>
     </div>
   </main>
 
-    <footer class="footer">
-      Very Good Designs · <a href="../">Suite Hub</a> · <a href="https://ko-fi.com/verygooddesigns" target="_blank" rel="noopener">ko-fi.com/verygooddesigns</a>
-    </footer>
+  <footer>
+    Very Good Designs · <a href="../">Suite Hub</a> · <a href="https://ko-fi.com/verygooddesigns" target="_blank" rel="noopener">ko-fi.com/verygooddesigns</a>
+  </footer>
 </body>
 </html>
