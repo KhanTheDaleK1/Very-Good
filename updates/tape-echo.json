@@ -2,7 +2,7 @@
   "plugin": "Tape Echo",
   "stage": "beta",
   "release": "v0.3.0-beta",
-  "version": "23.12.2026-1107",
+  "version": "23.12.2026-1615",
   "url": "https://beechem.dev/very-good/tape-echo",
   "notes": "Tape Echo v0.3.0-beta: 20-head 10s delay/loop, TAPE HISS / DOLBY NR in 5% increments, oxide crackle, subtle halogen shimmer, physically matched transport animations, and updated README."
 }
