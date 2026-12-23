@@ -1,0 +1,20 @@
+1
+00:00:00,100 --> 00:00:05,200
+Watch the Very Good Tape Echo’s square chamber spin, its waveform scrolling across the screen.
+
+2
+00:00:05,150 --> 00:00:12,237
+Flip the erase head to layer loops, then engage up to twenty independent play heads, each with its own delay, volume and pan.
+
+3
+00:00:12,237 --> 00:00:19,337
+Stretch time from 0.2× to 4×, tap tempo or sync to BPM, and brake for clean stops.
+
+4
+00:00:19,337 --> 00:00:24,700
+Add BBD chorus, spring reverb, three‑band EQ while the VU meters pulse.
+
+5
+00:00:24,700 --> 00:00:29,400
+Finally, label a track, plug the phosphor link, and unleash ambience.
+

@@ -1,0 +1,8 @@
+file '/Users/evanbeechem/Projects/9_Very-Good/media-studio/tmp_edit/cosmic-rays_video_1/00_intro.mp4'
+file '/Users/evanbeechem/Projects/9_Very-Good/media-studio/tmp_edit/cosmic-rays_video_1/01_ar1.mp4'
+file '/Users/evanbeechem/Projects/9_Very-Good/media-studio/tmp_edit/cosmic-rays_video_1/02_b1.mp4'
+file '/Users/evanbeechem/Projects/9_Very-Good/media-studio/tmp_edit/cosmic-rays_video_1/03_ar2.mp4'
+file '/Users/evanbeechem/Projects/9_Very-Good/media-studio/tmp_edit/cosmic-rays_video_1/04_b2.mp4'
+file '/Users/evanbeechem/Projects/9_Very-Good/media-studio/tmp_edit/cosmic-rays_video_1/05_ar3.mp4'
+file '/Users/evanbeechem/Projects/9_Very-Good/media-studio/tmp_edit/cosmic-rays_video_1/06_b3.mp4'
+file '/Users/evanbeechem/Projects/9_Very-Good/media-studio/tmp_edit/cosmic-rays_video_1/07_outro.mp4'

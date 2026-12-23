@@ -1,0 +1,24 @@
+1
+00:00:00,100 --> 00:00:04,825
+Welcome to Very Good Cosmic Rays, where granular delay meets a visual canvas.
+
+2
+00:00:04,775 --> 00:00:16,762
+We'll glide through eleven algorithms—Mosaic, Seq, Glide, Haze, Tunnel, Strum, Blocks, Interrupt, Arp, Pattern, and Warp—each shaping your sound in time.
+
+3
+00:00:16,762 --> 00:00:23,050
+Watch the four scopes pulse as you sculpt waveforms, filter sweeps, pitch bends, and grain density.
+
+4
+00:00:23,050 --> 00:00:31,237
+Then dive into the phrase looper: record, dub, quantize, reverse, freeze, and trail, all synced to tap tempo.
+
+5
+00:00:31,237 --> 00:00:36,925
+Finally, taste the four reverb rooms, toggle undo, and admire the rainbow‑trimmed badge.
+
+6
+00:00:36,925 --> 00:00:38,275
+Let’s hear it in action.
+

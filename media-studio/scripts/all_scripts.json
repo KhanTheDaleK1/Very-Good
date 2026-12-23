@@ -1,0 +1,165 @@
+{
+  "tape-echo": {
+    "video_1": {
+      "title": "Very Good Tape Echo \u2013 Full Feature Walkthrough & Live Demo",
+      "hook": "Unleash vintage tape magic with modern control.",
+      "voiceover": "Watch the Very Good Tape Echo\u2019s square chamber spin, its waveform scrolling across the screen. Flip the erase head to layer loops, then engage up to twenty independent play heads, each with its own delay, volume and pan. Stretch time from 0.2\u00d7 to 4\u00d7, tap tempo or sync to BPM, and brake for clean stops. Add BBD chorus, spring reverb, three\u2011band EQ while the VU meters pulse. Finally, label a track, plug the phosphor link, and unleash ambience.",
+      "a_roll_shots": [
+        "Medium shot of the front panel power switch and illuminated tape chamber UI.",
+        "Close\u2011up of the erase head toggle, demonstrating Hold and Erase Defeat positions.",
+        "Pan across the 20\u2011play\u2011head matrix, highlighting individual delay, volume and pan knobs.",
+        "Zoom on the motor speed dial, turning from 0.2\u00d7 up to 4\u00d7 while the reels accelerate.",
+        "Finger tapping the Tap Tempo button, then switching to BPM Sync mode with a digital readout.",
+        "Pressing the Tape Brake button, showing the reels come to an instant stop.",
+        "Activating BBD Chorus and Spring Reverb switches, with the corresponding meters lighting up.",
+        "Three\u2011band EQ knobs being swept while the VU meter reacts to the changes.",
+        "Touching the Dymo label printer interface, printing a custom preset name.",
+        "Plugging a 1/4\u2011inch Phosphor Link cable into the rear jack, cueing an external synth."
+      ],
+      "b_roll_shots": [
+        "Macro of the spinning tape reels and belt\u2011drive motor, focus pulling to the moving tape surface.",
+        "Animated waveform overlay scrolling in real time on the UI screen.",
+        "Close\u2011up of the erase head physically contacting the tape as it moves.",
+        "Slow\u2011motion sweep of a play head knob turning, with a digital delay readout flickering.",
+        "Shot of the motor speed knob with a needle gauge moving in sync with reel speed.",
+        "Tap tempo LED flashing in time with a metronome click, then BPM number changing.",
+        "Close\u2011up of the VU meter needles bouncing to the groove, with a scope view of the signal.",
+        "BBD chorus circuit board glowing, spring reverb tank vibrating subtly.",
+        "Dymo label printer printing a bright orange tag, being stuck onto the unit."
+      ],
+      "music_cue": "Up\u2011tempo, analog\u2011synth funk groove with a warm tape\u2011saturated delay, matching the demo\u2019s rhythmic taps."
+    },
+    "video_2": {
+      "title": "Very Good Tape Echo \u2013 Visual & Sonic Flow Reel",
+      "hook": "Feel the tape, hear the vibe.",
+      "voiceover": "Spinning reels, flashing meters, and a cascade of knobs\u2014this is tape echo reimagined. Watch the erase head kiss the tape, hear the chorus swirl, and see the VU needles dance. A quick tap, a synced beat, a burst of spring reverb\u2014pure analog workflow in motion.",
+      "a_roll_shots": [
+        "Title card with the Very Good Tape Echo logo over a faint reel\u2011blur background.",
+        "Final shot of the phosphor link jack being plugged, ending on the unit\u2019s glowing front panel."
+      ],
+      "b_roll_shots": [
+        "Extreme close\u2011up of the tape reels turning, fibers catching the light.",
+        "Slow sweep of the motor speed knob from 0.2\u00d7 to 4\u00d7, with a digital readout ticking.",
+        "Rapid cut of BBD chorus and spring reverb switches clicking on.",
+        "Scope view of the audio signal as the tape hiss and Dolby NR meters fluctuate."
+      ],
+      "music_cue": "Short, punchy synth\u2011lead line with a tape\u2011delay echo, layered over a tight drum loop synced to the unit\u2019s tap tempo."
+    },
+    "_model": "free-coding"
+  },
+  "phosphor-drift": {
+    "video_1": {
+      "title": "Very Good Phosphor Drift \u2013 Full Feature Walkthrough",
+      "hook": "Watch a vintage\u2011style CRT turn sound into living light.",
+      "voiceover": "Step into analog\u2011synth bliss as we fire up the Very Good Phosphor Drift. The X\u2011Y ratio knob spreads the green Lissajous figure, while Phase twists it into spirals, roses, and hearts. Flip Morph Speed to watch shapes drift, then crank Mod Depth for audible tones that match each curve. Toggle Cosmic Scatter for vintage tape\u2011hiss, slide the Monitor\u2011Scope blend to hear the waveform become light, all on a brushed\u2011silver panel labeled in classic Dymo style.",
+      "a_roll_shots": [
+        "Close\u2011up on the power switch, then pull back to reveal the full brushed\u2011silver front panel.",
+        "Hand turning the X/Y Ratio knob while the scope displays a centered Lissajous circle expanding outward.",
+        "Adjusting Phase knob; the shape morphs from a circle into a blooming rose.",
+        "Dialing Morph Speed and watching the pattern smoothly drift across the screen.",
+        "Sliding Mod Depth while the audio output rises in pitch, synced to the visual change.",
+        "Toggling Cosmic Scatter; a subtle hiss appears on the waveform and a grainy texture flickers on the CRT.",
+        "Moving the Monitor/Scope blend slider; the view shifts from a pure audio meter to the full vector scope."
+      ],
+      "b_roll_shots": [
+        "Macro of the green phosphor coating as a Lissajous line sweeps across.",
+        "Tight focus on a knob face, the metal index turning with a soft click.",
+        "Close\u2011up of the scope\u2019s internal grid, the lines pulsing with the audio tone.",
+        "Slow pull\u2011focus from the Dymo\u2011sticker label to the underlying silver chassis.",
+        "Meter needle dancing in sync with a rising sine wave, captured in a 24\u2011fps roll."
+      ],
+      "music_cue": "Mid\u2011tempo synth\u2011wave groove, warm analog pads with a subtle arpeggiated lead that mirrors the Lissajous motion."
+    },
+    "video_2": {
+      "title": "Phosphor Drift \u2013 Sonic B\u2011Roll Reel",
+      "hook": "A flash of green phosphor, a sweep of silver knobs, and a cascade of Lissajous curves\u2014pure analog joy.",
+      "voiceover": "A flash of green phosphor, a sweep of silver knobs, and a cascade of Lissajous curves\u2014this is the sound of pure analog joy. Watch the Phase dial spin, the Morph slider ripple, and the Cosmic Scatter flicker, each flick turning tone into visual poetry.",
+      "a_roll_shots": [
+        "Title card fades in over the glowing CRT, then cuts to a quick pan of the entire front panel.",
+        "Hand placing a vintage Dymo label onto the Mod Depth knob."
+      ],
+      "b_roll_shots": [
+        "Extreme\u2011close macro of a knob tip rotating, capturing the metallic texture.",
+        "High\u2011speed sweep of the scope\u2019s green trace as it draws a heart shape.",
+        "Meter needle jittering with tape\u2011drift noise, captured in slow motion.",
+        "Zoomed view of the brushed\u2011silver hardware, light reflecting off the edges."
+      ],
+      "music_cue": "Upbeat 70s\u2011inspired synth funk, crisp drum break with a resonant bass line that syncs to each knob turn."
+    },
+    "_model": "free-coding"
+  },
+  "cosmic-rays": {
+    "video_1": {
+      "title": "Very Good Cosmic Rays \u2013 Feature Deep\u2011Dive & Live Demo",
+      "hook": "Turn grain into gold with Very Good Cosmic Rays.",
+      "voiceover": "Welcome to Very Good Cosmic Rays, where granular delay meets a visual canvas. We'll glide through eleven algorithms\u2014Mosaic, Seq, Glide, Haze, Tunnel, Strum, Blocks, Interrupt, Arp, Pattern, and Warp\u2014each shaping your sound in time. Watch the four scopes pulse as you sculpt waveforms, filter sweeps, pitch bends, and grain density. Then dive into the phrase looper: record, dub, quantize, reverse, freeze, and trail, all synced to tap tempo. Finally, taste the four reverb rooms, toggle undo, and admire the rainbow\u2011trimmed badge. Let\u2019s hear it in action.",
+      "a_roll_shots": [
+        "Wide shot of the Very Good Cosmic Rays front panel, hand pressing power and engaging the main output jack.",
+        "Medium shot of the UI screen scrolling through the eleven granular algorithms, highlighting Mosaic and Warp with a fingertip swipe.",
+        "Close\u2011up of the Phrase Looper section: tapping REC, DUB, QUANT, and REV while the tempo LED blinks in sync.",
+        "Side view of the four live visualizers (Waveform, Filter, Pitch, Grain Density) as they react to a live synth line."
+      ],
+      "b_roll_shots": [
+        "Macro of a knob sweep across the Grain Density meter, with the needle flickering in rainbow\u2011trimmed light.",
+        "Tight crop of the grain\u2011window shape selector rotating through Sine, Tri, Saw, and Gauss icons.",
+        "Close\u2011up of the reverb mode dial clicking between Room, Medium, Hall, and Ambient, each accompanied by a subtle glow.",
+        "Slow pull\u2011focus on the illuminated Very Good \u2013 Cosmic Rays badge, catching the 6\u2011color rainbow trim.",
+        "Over\u2011the\u2011shoulder view of a DAW timeline where the phrase looper\u2019s output is routed through the FX chain."
+      ],
+      "music_cue": "A warm, analog\u2011synth groove with a steady 120\u202fBPM pulse; let the granular delay echo each chord change, building to a brief, shimmering reverb tail at the demo\u2019s climax."
+    },
+    "video_2": {
+      "title": "Very Good Cosmic Rays \u2013 B\u2011Roll Showcase & Sonic Reel",
+      "hook": "Feel the grain, see the glow.",
+      "voiceover": "In a flash of brushed\u2011steel, Very Good Cosmic Rays paints sound with color. Grain windows flick between sine, saw, and Gauss as the meter needles dance. Switch the looper, tap the sync, and the four scopes ripple in rainbow\u2011trimmed harmony. All of it lives behind a 1/4\u2011inch phosphor jack, ready for your studio.",
+      "a_roll_shots": [
+        "Quick pan across the front panel, ending on the illuminated badge.",
+        "Brief glimpse of the UI screen displaying the active granular algorithm and phrase looper status."
+      ],
+      "b_roll_shots": [
+        "Macro of a knob turning, captured with a shallow depth of field, showing the rainbow\u2011trim edge.",
+        "Close\u2011up of the Grain Density meter needle bouncing in time with a synth stutter.",
+        "Rapid cut of the four scope meters (Waveform, Filter, Pitch, Grain) flashing in sync with a percussive hit.",
+        "Slow\u2011motion shot of the 1/4\u2011inch TO PHOSPHOR jack being plugged into a studio rack."
+      ],
+      "music_cue": "A tight, percussive electronic loop with glitchy granular textures; each visual cut aligns with a hit or sweep, ending on a resonant reverb tail."
+    },
+    "_model": "free-coding"
+  },
+  "one-ring": {
+    "video_1": {
+      "title": "Master the Ring: Live Production in One Place",
+      "hook": "Step into the ring\u2014where live shows, slides, and audio meet in perfect harmony.",
+      "voiceover": "Welcome to the Very Good One Ring, your unified studio in one interface. In Show Mode, cue your entire broadcast\u2014slides, video, and audio\u2014without a hitch. Build a Show with the Show Builder, drag\u2011and\u2011drop assets into the Canvas, and watch the Program output render in real time. The AoIP matrix routes every track, the FX rack adds color, and timers keep you on schedule. Control it all from a single remote view.",
+      "a_roll_shots": [
+        "Shot 1: Full\u2011screen Show Builder interface with a drag\u2011and\u2011drop asset being placed into the Slides Canvas.",
+        "Shot 2: Switch to Show Mode, live preview of Program output rendering a video clip while audio tracks play through the matrix.",
+        "Shot 3: Close\u2011up of the Remote Control View overlay, showing engineer lock toggle and timer countdown."
+      ],
+      "b_roll_shots": [
+        "Shot 1: Macro of AoIP matrix console, knobs turning to route a track to FX rack.",
+        "Shot 2: Tight macro of the FX rack, a slider being moved to apply reverb to the live audio.",
+        "Shot 3: Close\u2011up of a rainbow trim on the Video Canvas, color bars sliding across the screen.",
+        "Shot 4: Oscilloscope view of audio waveform as the timer alert blinks in sync with a drum beat."
+      ],
+      "music_cue": "Start with a subtle electronic groove that builds into a full\u2011band crescendo during the live demo, emphasizing the transition from setup to broadcast."
+    },
+    "video_2": {
+      "title": "Ring Rhythm: Visual and Audio Flow in Motion",
+      "hook": "Feel the pulse of production\u2014every beat, every frame, in one ring.",
+      "voiceover": "Feel the pulse of production\u2014every beat, every frame, in one ring. Watch the live switcher trim rainbow, the AoIP matrix pulse, and the FX rack breathe. Let the remote view guide you, while the engineer lock keeps your workflow tight. This is the heartbeat of modern broadcasting.",
+      "a_roll_shots": [
+        "Shot 1: Remote Control View on a tablet, showing the live preview and lock toggle.",
+        "Shot 2: Quick cut to the Show Builder timeline, highlighting a cue jump."
+      ],
+      "b_roll_shots": [
+        "Shot 1: Macro of the AoIP matrix, knobs adjusting in real time.",
+        "Shot 2: Tight close\u2011up of the FX rack, a fader moving to add delay.",
+        "Shot 3: Rainbow trim on the Video Canvas, color bars sliding across the screen.",
+        "Shot 4: Oscilloscope view of audio waveform, synchronized with a drum beat."
+      ],
+      "music_cue": "Up\u2011tempo funk track with syncopated drums, driving the visual cuts and highlighting the live switching action."
+    },
+    "_model": "free-coding"
+  }
+}

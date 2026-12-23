@@ -1,0 +1,20 @@
+1
+00:00:00,100 --> 00:00:04,362
+Welcome to the Very Good One Ring, your unified studio in one interface.
+
+2
+00:00:04,312 --> 00:00:10,212
+In Show Mode, cue your entire broadcast—slides, video, and audio—without a hitch.
+
+3
+00:00:10,212 --> 00:00:17,025
+Build a Show with the Show Builder, drag‑and‑drop assets into the Canvas, and watch the Program output render in real time.
+
+4
+00:00:17,025 --> 00:00:23,025
+The AoIP matrix routes every track, the FX rack adds color, and timers keep you on schedule.
+
+5
+00:00:23,025 --> 00:00:25,450
+Control it all from a single remote view.
+
