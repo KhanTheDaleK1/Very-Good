@@ -1,5 +1,5 @@
 {
-  "version": "23.12.2026-2027",
+  "version": "23.12.2026-2036",
   "url": "https://beechem.dev/very-good/cosmic-rays/",
-  "notes": "Microcosm tuning & texture polish: fixed +-1.1 semitone default detune from modulation/drift, anchored grain offsets to recent notes, prevented 2x octave grains from overtaking write head, softened grain windows, and enabled 4-stage stereo diffusion before reverb."
+  "notes": "Upgraded grain interpolation to 4-point Catmull-Rom cubic, added warm LP+HP feedback damping on Repeats, fixed Strum/Blocks/Interrupt/Pattern/Warp algorithms and stereo ping-pong, and clamped Haze/Tunnel/Glide grain lengths."
 }
