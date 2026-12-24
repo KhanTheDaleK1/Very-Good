@@ -1,5 +1,5 @@
 {
-  "version": "23.12.2026-2036",
+  "version": "23.12.2026-2043",
   "url": "https://beechem.dev/very-good/cosmic-rays/",
-  "notes": "Upgraded grain interpolation to 4-point Catmull-Rom cubic, added warm LP+HP feedback damping on Repeats, fixed Strum/Blocks/Interrupt/Pattern/Warp algorithms and stereo ping-pong, and clamped Haze/Tunnel/Glide grain lengths."
+  "notes": "Recalibrated GRAIN DENSITY % meter to the musical grain engine (0-16+ active grains) so Mosaic, Haze, Strum, and Arp show accurate mid-scale to red readings."
 }
