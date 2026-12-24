@@ -1,5 +1,5 @@
 {
-  "version": "23.12.2026-2043",
+  "version": "23.12.2026-2051",
   "url": "https://beechem.dev/very-good/cosmic-rays/",
-  "notes": "Recalibrated GRAIN DENSITY % meter to the musical grain engine (0-16+ active grains) so Mosaic, Haze, Strum, and Arp show accurate mid-scale to red readings."
+  "notes": "Full UI and DSP audit fixes: laid out category/preset dropdowns and KILL DRY/TRAILS/PANIC buttons with visible bounds, wired TIME/SUBDIV buttons to SUBDIV under Tempo Sync, implemented all 4 Phrase Looper routing modes and TRAILS gating, and fixed macOS updater download URL."
 }
