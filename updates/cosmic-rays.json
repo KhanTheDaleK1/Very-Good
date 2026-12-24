@@ -1,5 +1,5 @@
 {
-  "version": "23.12.2026-2056",
+  "version": "23.12.2026-2103",
   "url": "https://beechem.dev/very-good/cosmic-rays/",
-  "notes": "Improved Glide Modes A, B, and C: smooth Hann windowing, target-hold at 75% of grain duration so pitch glides resolve cleanly, overlapping dual glides at higher Activity, and stereo fifth/octave interlocking in Mode C."
+  "notes": "Renamed and restyled the PANIC button to CLEAR (with hardware-matched styling) to cleanly clear the Phrase Looper, Freeze buffer, and lingering tails."
 }
