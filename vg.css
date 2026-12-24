@@ -78,7 +78,7 @@ code {
   border: 1px solid rgba(255,255,255,.12);
   transform: rotate(-0.9deg); box-shadow: 1px 2px 6px rgba(0,0,0,.65);
 }
-.dymo-amber { background: #241409; border-color: #7c4d12; color: #d9a04e; }
+.dymo-amber { background: #3d220f; border-color: #a36618; color: #f5c075; }
 .dymo-green { background: #0a1f14; border-color: #1f5c3a; color: #68b887; }
 .dymo-putty { background: #1e1913; border-color: #6e6248; color: #cbb88a; }
 .dymo-blue { background: #0b1926; border-color: #275b7c; color: #7db8da; }
@@ -175,6 +175,7 @@ h3 { color: var(--heading); }
 .chain-node {
   background: #12161c; border: 1px solid #2a3340; border-radius: 6px;
   padding: 8px 14px; font-weight: 700; font-size: 14px; text-decoration: none;
+  min-width: 44px; min-height: 44px;
   transition: transform .12s ease, border-color .12s ease;
 }
 .chain-node:hover { transform: translateY(-1px); border-color: #64748b; }
@@ -223,6 +224,8 @@ footer, .footer {
   border: 1px solid var(--border);
   color: var(--text);
   padding: 8px 12px;
+  min-width: 44px;
+  min-height: 44px;
   cursor: pointer;
   border-radius: 4px;
   font-weight: 700;
