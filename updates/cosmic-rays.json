@@ -1,5 +1,5 @@
 {
-  "version": "23.12.2026-1931",
+  "version": "23.12.2026-2008",
   "url": "https://beechem.dev/very-good/cosmic-rays/",
-  "notes": "Calibrated GRAIN DENSITY % meter, built-in TEST riff generator, illuminated badge, repositioned TO PHOSPHOR jack, and 1-click macOS installer."
+  "notes": "Fixed wet granular output normalization for musical unity gain, switched update check to beechem.dev feed, and improved LPF/IN/OUT label spacing."
 }
