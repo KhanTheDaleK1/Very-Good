@@ -1,5 +1,5 @@
 {
-  "version": "23.12.2026-2119",
+  "version": "23.12.2026-2125",
   "url": "https://beechem.dev/very-good/cosmic-rays/",
-  "notes": "Aligned DSP with Microcosm v1.13 hardware architecture and manual specs: Reverb -> Filter signal chain order, per-grain bit-crushing for D variations (Seq/Blocks/Interrupt/Arp), exact Glide A-D & Arp A-D & Warp A-D behaviors."
+  "notes": "1:1 Microcosm foundation parity: 60s stereo Phrase Looper with fractional 0.25x-4x speed & boundary fades, full 100% Space wet range & 0% Filter mute, and complete A-D parity across Mosaic, Seq, Tunnel, Strum, and Pattern."
 }
