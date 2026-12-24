@@ -1,5 +1,5 @@
 {
-  "version": "23.12.2026-2008",
+  "version": "23.12.2026-2021",
   "url": "https://beechem.dev/very-good/cosmic-rays/",
-  "notes": "Fixed wet granular output normalization for musical unity gain, switched update check to beechem.dev feed, and improved LPF/IN/OUT label spacing."
+  "notes": "Microcosm-faithful DSP overhaul: wet-only resonant filter & space reverb (dry stays bright), step/cloud/strum grain scheduling (eliminating 256-grain random noise saturation), silence energy gating, and wired Tempo Sync, BPM, Subdivision, Pitch Drift, and Reverb Mode."
 }
