@@ -1,5 +1,5 @@
 {
-  "version": "23.12.2026-1947",
+  "version": "23.12.2026-1955",
   "url": "https://beechem.dev/very-good/tape-echo/",
-  "notes": "Up to 60s full-fidelity 1.00x looping (LOOP_SECONDS), Custom Duration prompt, quick 2s-60s looper presets, CLEAR button, MIDI looper controls, and built-in TEST RIFF."
+  "notes": "Fixed >10s looper delay line re-prepare limit and direct loopReturn monitoring so 12s-60s loops repeat at exact duration."
 }
