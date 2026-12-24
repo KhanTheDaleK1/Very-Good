@@ -1,5 +1,5 @@
 {
-  "version": "23.12.2026-2021",
+  "version": "23.12.2026-2027",
   "url": "https://beechem.dev/very-good/cosmic-rays/",
-  "notes": "Microcosm-faithful DSP overhaul: wet-only resonant filter & space reverb (dry stays bright), step/cloud/strum grain scheduling (eliminating 256-grain random noise saturation), silence energy gating, and wired Tempo Sync, BPM, Subdivision, Pitch Drift, and Reverb Mode."
+  "notes": "Microcosm tuning & texture polish: fixed +-1.1 semitone default detune from modulation/drift, anchored grain offsets to recent notes, prevented 2x octave grains from overtaking write head, softened grain windows, and enabled 4-stage stereo diffusion before reverb."
 }
