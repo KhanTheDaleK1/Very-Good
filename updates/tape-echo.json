@@ -1,5 +1,5 @@
 {
-  "version": "23.12.2026-1930",
+  "version": "23.12.2026-1947",
   "url": "https://beechem.dev/very-good/tape-echo/",
-  "notes": "1s-10s clean looper presets submenu, CLEAR button, LOOP time readout, MIDI CC/Note looper controls, built-in TEST RIFF, and 1-click macOS installer."
+  "notes": "Up to 60s full-fidelity 1.00x looping (LOOP_SECONDS), Custom Duration prompt, quick 2s-60s looper presets, CLEAR button, MIDI looper controls, and built-in TEST RIFF."
 }
