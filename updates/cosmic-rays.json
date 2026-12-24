@@ -1,5 +1,5 @@
 {
-  "version": "23.12.2026-2103",
+  "version": "23.12.2026-2107",
   "url": "https://beechem.dev/very-good/cosmic-rays/",
-  "notes": "Renamed and restyled the PANIC button to CLEAR (with hardware-matched styling) to cleanly clear the Phrase Looper, Freeze buffer, and lingering tails."
+  "notes": "Collapsed Preset Category + Presets into a single grouped PRESET dropdown with PRESET/ALGO/ENV labels, fixed Arp mode note lengths and equal-temperament intervals (A-D), and refined Seq, Interrupt, and Warp."
 }
