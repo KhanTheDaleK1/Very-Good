@@ -1,0 +1,6 @@
+file '/Users/evanbeechem/Projects/9_Very-Good/media-studio/tmp_edit/one-ring_video_1_v916/00_intro.mp4'
+file '/Users/evanbeechem/Projects/9_Very-Good/media-studio/tmp_edit/one-ring_video_1_v916/01_body.mp4'
+file '/Users/evanbeechem/Projects/9_Very-Good/media-studio/tmp_edit/one-ring_video_1_v916/02_body.mp4'
+file '/Users/evanbeechem/Projects/9_Very-Good/media-studio/tmp_edit/one-ring_video_1_v916/03_body.mp4'
+file '/Users/evanbeechem/Projects/9_Very-Good/media-studio/tmp_edit/one-ring_video_1_v916/04_body.mp4'
+file '/Users/evanbeechem/Projects/9_Very-Good/media-studio/tmp_edit/one-ring_video_1_v916/99_outro.mp4'

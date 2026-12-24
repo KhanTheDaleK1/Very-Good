@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""Edit 2 polished 1920x1080 videos (Feature Deep-Dive & B-Roll Showcase)
-for each of the 4 Very Good projects using captured A/B roll, processed plugin audio,
-Shakespeare's neural voiceover, and PIL-rendered title cards + timed subtitle overlays."""
+"""Edit 2 vertical 9:16 (1080x1920) TikTok-ready videos per project:
+- Exact voiceover duration matching (never cuts off the narrator)
+- Narration-synced A-roll & B-roll timelines (every B-roll matches what the narrator is describing)
+- Clean PIL-rendered 1080x1920 title cards, top stage banner, and TikTok-safe subtitle pills
+- Processed plugin wet audio ducked smoothly under neural voiceover via sidechaincompress
+"""
 
 import json
 import pathlib
@@ -60,6 +63,7 @@ def clean_glyphs(text: str) -> str:
         .replace("\u2019", "'")
         .replace("\u201c", '"')
         .replace("\u201d", '"')
+        .replace("\u00d7", "x")
     )
 
 
@@ -79,44 +83,67 @@ def wrap_text(draw, text: str, font, max_w: int) -> list[str]:
     return lines
 
 
-def make_card(out_png: pathlib.Path, bg, accent, eyebrow: str, title: str, subtitle: str):
-    im = Image.new("RGB", (1920, 1080), bg)
+def get_duration(media_path: pathlib.Path) -> float:
+    r = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(media_path)],
+        capture_output=True, text=True, check=True,
+    )
+    return float(r.stdout.strip())
+
+
+def make_vertical_card(out_png: pathlib.Path, bg, accent, eyebrow: str, title: str, subtitle: str):
+    im = Image.new("RGB", (1080, 1920), bg)
     dr = ImageDraw.Draw(im)
-    # Subtle studio frame border
-    dr.rectangle([48, 48, 1872, 1032], outline=accent, width=3)
+    dr.rectangle([42, 60, 1038, 1860], outline=accent, width=3)
     f_eye = load_font(30, bold=True)
-    f_title = load_font(68, bold=True)
+    f_title = load_font(64, bold=True)
     f_sub = load_font(36, bold=False)
 
-    dr.text((120, 320), eyebrow.upper(), fill=accent, font=f_eye)
-    y = 390
-    for line in wrap_text(dr, title, f_title, 1660):
-        dr.text((120, y), line, fill=(244, 246, 250), font=f_title)
-        y += 84
-    y += 24
-    for line in wrap_text(dr, subtitle, f_sub, 1640):
-        dr.text((120, y), line, fill=(190, 200, 214), font=f_sub)
+    dr.text((90, 560), clean_glyphs(eyebrow).upper(), fill=accent, font=f_eye)
+    y = 630
+    for line in wrap_text(dr, title, f_title, 900):
+        dr.text((90, y), line, fill=(244, 246, 250), font=f_title)
+        y += 80
+    y += 28
+    for line in wrap_text(dr, subtitle, f_sub, 880):
+        dr.text((90, y), line, fill=(190, 200, 214), font=f_sub)
         y += 48
-    dr.text((120, 955), "beechem.dev/very-good", fill=accent, font=load_font(28, bold=True))
+    dr.text((90, 1740), "beechem.dev/very-good", fill=accent, font=load_font(30, bold=True))
+    im.save(out_png)
+
+
+def make_stage_header_overlay(out_png: pathlib.Path, eyebrow: str, title: str, accent):
+    im = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(im)
+    f_title = load_font(28, bold=True)
+    lines = wrap_text(dr, title, f_title, 940)[:2]
+    box_h = 84 + len(lines) * 34
+    dr.rounded_rectangle([40, 120, 1040, 120 + box_h], radius=16, fill=(10, 14, 20, 210), outline=accent + (180,), width=2)
+    dr.text((70, 138), clean_glyphs(eyebrow).upper(), fill=accent + (255,), font=load_font(24, bold=True))
+    y = 176
+    for line in lines:
+        dr.text((70, y), line, fill=(244, 246, 250, 255), font=f_title)
+        y += 34
     im.save(out_png)
 
 
 def make_sub_overlay(out_png: pathlib.Path, text: str, accent):
-    im = Image.new("RGBA", (1920, 1080), (0, 0, 0, 0))
+    im = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
     dr = ImageDraw.Draw(im)
-    font = load_font(38, bold=True)
-    lines = wrap_text(dr, text, font, 1520)[:2]
+    font = load_font(36, bold=True)
+    lines = wrap_text(dr, text, font, 880)[:3]
     if not lines:
         im.save(out_png)
         return
-    box_h = 34 + len(lines) * 48
-    y0 = 1080 - box_h - 46
-    dr.rounded_rectangle([160, y0, 1760, y0 + box_h], radius=16, fill=(10, 14, 20, 210), outline=accent + (180,), width=2)
+    box_h = 34 + len(lines) * 46
+    # TikTok-safe lower-middle zone (above bottom caption & right action bar)
+    y0 = 1520 - box_h // 2
+    dr.rounded_rectangle([54, y0, 960, y0 + box_h], radius=18, fill=(10, 14, 20, 222), outline=accent + (200,), width=2)
     cy = y0 + 18
     for line in lines:
         lw = dr.textlength(line, font=font)
-        dr.text(((1920 - lw) / 2, cy), line, fill=(250, 250, 252, 255), font=font)
-        cy += 48
+        dr.text(((1014 - lw) / 2, cy), line, fill=(250, 250, 252, 255), font=font)
+        cy += 46
     im.save(out_png)
 
 
@@ -141,15 +168,14 @@ def parse_srt(srt_path: pathlib.Path) -> list[tuple[float, float, str]]:
     return cues
 
 
-def normalize_clip(src: pathlib.Path, dst: pathlib.Path, ss: float, dur: float, bg_hex: str, zoom: bool = False):
-    bg = bg_hex
-    if zoom:
-        # Smoothly frame macro B-roll on 1920x1080 canvas with gentle scale
-        vf = f"scale=1780:980:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:color={bg},fps=30,format=yuv420p"
-    else:
-        vf = f"scale=1840:1010:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:color={bg},fps=30,format=yuv420p"
+def normalize_vertical_clip(src: pathlib.Path, dst: pathlib.Path, ss: float, dur: float, bg_hex: str):
+    src_dur = max(0.5, get_duration(src))
+    start = min(ss, max(0.0, src_dur - dur - 0.1))
+    # Loop video gently if requested dur exceeds src_dur
+    in_args = ["-stream_loop", "-1"] if dur > src_dur - 0.2 else []
+    vf = f"scale=1040:1060:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2-40:color={bg_hex},fps=30,format=yuv420p"
     cmd = [
-        "ffmpeg", "-y", "-ss", f"{ss:.2f}", "-t", f"{dur:.2f}", "-i", str(src),
+        "ffmpeg", "-y", *in_args, "-ss", f"{start:.2f}", "-t", f"{dur:.2f}", "-i", str(src),
         "-an", "-vf", vf, "-c:v", "libx264", "-preset", "fast", "-pix_fmt", "yuv420p", str(dst),
     ]
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -163,100 +189,124 @@ def image_to_clip(img: pathlib.Path, dst: pathlib.Path, dur: float):
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
+def build_timeline(slug: str, vid_key: str, body_dur: float):
+    """Return list of (src_path, ss, dur) strictly summing to body_dur and synced to SRT narration."""
+    b1, b2, b3 = [RAW / f"{slug}_broll_{i+1}_{lbl}.mp4" for i, lbl in enumerate(THEMES[slug]["brolls"])]
+    aroll = RAW / f"{slug}_aroll.mp4"
+
+    if slug == "tape-echo" and vid_key == "video_1":
+        # 0-5.2 chamber/waveform, 5.2-12.2 erase/heads, 12.2-19.3 speed/tap/brake, 19.3-24.7 chorus/reverb/VU, 24.7-end full
+        plan = [(b1, 0.5, 5.2), (b3, 0.4, 7.0), (aroll, 3.0, 7.1), (b2, 0.5, 5.4), (aroll, 18.0, 0.0)]
+    elif slug == "tape-echo" and vid_key == "video_2":
+        # 0-5.9 reels/meters/knobs, 5.9-10.8 erase/chorus/VU, 10.8-end tap/heads/reverb
+        plan = [(b1, 0.5, 3.0), (b2, 0.5, 2.9), (b1, 2.0, 2.5), (b2, 2.0, 2.4), (b3, 0.5, 3.2), (aroll, 12.0, 0.0)]
+    elif slug == "phosphor-drift" and vid_key == "video_1":
+        # 0-4.5 intro UI, 4.5-11.7 X-Y CRT shapes, 11.7-17.4 Morph/Mod knobs, 17.4-end jacks/morph slider/panel
+        plan = [(aroll, 0.5, 4.5), (b1, 0.5, 7.2), (b2, 0.5, 5.7), (b3, 0.5, 5.0), (aroll, 15.0, 0.0)]
+    elif slug == "phosphor-drift" and vid_key == "video_2":
+        # 0-7.6 green phosphor + silver knobs, 7.6-end phase/morph/scatter
+        plan = [(b1, 0.5, 4.0), (b2, 0.5, 3.6), (b3, 0.5, 4.0), (b1, 2.0, 0.0)]
+    elif slug == "cosmic-rays" and vid_key == "video_1":
+        # 0-4.8 intro, 4.8-16.8 11 algos, 16.8-23.0 4 scopes, 23.0-31.2 phrase looper, 31.2-end reverb/badge
+        plan = [(aroll, 0.5, 4.8), (b1, 0.5, 4.5), (aroll, 5.0, 7.5), (b2, 0.5, 6.2), (b3, 0.5, 8.2), (b1, 1.0, 0.0)]
+    elif slug == "cosmic-rays" and vid_key == "video_2":
+        # 0-4.5 brushed steel, 4.5-9.6 meters/scopes, 9.6-14.5 looper, 14.5-end phosphor jack/badge
+        plan = [(aroll, 0.5, 4.5), (b2, 0.5, 5.1), (b3, 0.5, 4.9), (b1, 0.5, 0.0)]
+    elif slug == "one-ring" and vid_key == "video_1":
+        # 0-10.2 Show Mode, 10.2-17.0 Program Monitor, 17.0-23.0 Cue/Slides, 23.0-end Topbar/Remote
+        plan = [(aroll, 0.5, 10.2), (b1, 0.5, 6.8), (b2, 0.5, 6.0), (b3, 0.5, 0.0)]
+    else:  # one-ring video_2
+        # 0-4.6 pulse, 4.6-9.9 live switcher/monitor, 9.9-14.0 topbar/lock, 14.0-end cue/slides
+        plan = [(aroll, 0.5, 4.6), (b1, 0.5, 5.3), (b3, 0.5, 4.1), (b2, 0.5, 0.0)]
+
+    used = sum(d for _, _, d in plan[:-1])
+    last_src, last_ss, _ = plan[-1]
+    rem = max(1.5, body_dur - used)
+    plan[-1] = (last_src, last_ss, rem)
+    return plan
+
+
 def edit_one(slug: str, vid_key: str, script_data: dict):
     theme = THEMES[slug]
     bg = theme["bg"]
     accent = theme["accent"]
     bg_hex = f"#{bg[0]:02x}{bg[1]:02x}{bg[2]:02x}"
-    b1, b2, b3 = [RAW / f"{slug}_broll_{i+1}_{lbl}.mp4" for i, lbl in enumerate(theme["brolls"])]
-    aroll = RAW / f"{slug}_aroll.mp4"
     vo_mp3 = VO / f"{slug}_{vid_key}.mp3"
     vo_srt = VO / f"{slug}_{vid_key}.srt"
     music_wav = AUDIO_MAP[slug]
     out_mp4 = EDITED / f"{slug}_{vid_key}.mp4"
 
-    work = TMP / f"{slug}_{vid_key}"
+    vo_dur = get_duration(vo_mp3)
+    intro_dur = 2.0
+    body_dur = max(vo_dur + 0.7, 14.0)
+    outro_dur = 2.4
+    total_dur = intro_dur + body_dur + outro_dur
+
+    work = TMP / f"{slug}_{vid_key}_v916"
     work.mkdir(parents=True, exist_ok=True)
 
     intro_png = work / "intro.png"
     outro_png = work / "outro.png"
-    make_card(intro_png, bg, accent, theme["name"], script_data["title"], script_data["hook"])
-    make_card(outro_png, bg, accent, theme["name"], "Available Now — Free & Open Source", "Download AU / VST3 / Standalone & One Ring at beechem.dev/very-good")
+    header_png = work / "header.png"
+    make_vertical_card(intro_png, bg, accent, theme["name"], script_data["title"], script_data["hook"])
+    make_vertical_card(outro_png, bg, accent, theme["name"], "Free & Open Source", "Download AU / VST3 / Standalone & One Ring at beechem.dev/very-good")
+    make_stage_header_overlay(header_png, theme["name"], script_data["title"], accent)
 
     segs = []
-    def add_img_seg(name, png, d):
-        p = work / f"{name}.mp4"
-        image_to_clip(png, p, d)
-        segs.append(p)
-    def add_vid_seg(name, src, ss, d, z=False):
-        p = work / f"{name}.mp4"
-        normalize_clip(src, p, ss, d, bg_hex, zoom=z)
-        segs.append(p)
+    p_intro = work / "00_intro.mp4"
+    image_to_clip(intro_png, p_intro, intro_dur)
+    segs.append(p_intro)
 
-    if vid_key == "video_1":
-        # Feature Deep-Dive: Intro (2.4s) -> A-roll (7s) -> B1 (4s) -> A-roll (7s) -> B2 (4s) -> A-roll (6s) -> B3 (4s) -> Outro (2.6s) = 37s
-        add_img_seg("00_intro", intro_png, 2.4)
-        add_vid_seg("01_ar1", aroll, 0.5, 7.0)
-        add_vid_seg("02_b1", b1, 0.5, 4.0, z=True)
-        add_vid_seg("03_ar2", aroll, 8.0, 7.0)
-        add_vid_seg("04_b2", b2, 0.5, 4.0, z=True)
-        add_vid_seg("05_ar3", aroll, 16.0, 6.0)
-        add_vid_seg("06_b3", b3, 0.5, 4.0, z=True)
-        add_img_seg("07_outro", outro_png, 2.6)
-        vo_delay_ms = 2400
-    else:
-        # B-Roll Showcase: Intro (2.2s) -> B1 (4.5s) -> B2 (4.5s) -> A-roll (5s) -> B3 (4.5s) -> A-roll (4s) -> Outro (2.3s) = 27s
-        add_img_seg("00_intro", intro_png, 2.2)
-        add_vid_seg("01_b1", b1, 0.4, 4.5, z=True)
-        add_vid_seg("02_b2", b2, 0.4, 4.5, z=True)
-        add_vid_seg("03_ar1", aroll, 4.0, 5.0)
-        add_vid_seg("04_b3", b3, 0.4, 4.5, z=True)
-        add_vid_seg("05_ar2", aroll, 18.0, 4.0)
-        add_img_seg("06_outro", outro_png, 2.3)
-        vo_delay_ms = 2200
+    for idx, (src, ss, d) in enumerate(build_timeline(slug, vid_key, body_dur), 1):
+        seg_p = work / f"{idx:02d}_body.mp4"
+        normalize_vertical_clip(src, seg_p, ss, d, bg_hex)
+        segs.append(seg_p)
+
+    p_outro = work / "99_outro.mp4"
+    image_to_clip(outro_png, p_outro, outro_dur)
+    segs.append(p_outro)
 
     concat_txt = work / "concat.txt"
     concat_txt.write_text("\n".join(f"file '{s}'" for s in segs) + "\n", encoding="utf-8")
     base_vid = work / "base.mp4"
     subprocess.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt), "-c", "copy", str(base_vid)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
-    # Render timed subtitle PNG overlays (shifted by vo_delay_ms)
     cues = parse_srt(vo_srt)
-    inputs = ["-i", str(base_vid), "-i", str(vo_mp3), "-i", str(music_wav)]
+    inputs = ["-i", str(base_vid), "-i", str(vo_mp3), "-stream_loop", "-1", "-i", str(music_wav), "-i", str(header_png)]
     filter_parts = []
-    v_cur = "[0:v]"
-    vo_offset = vo_delay_ms / 1000.0
-    for idx, (t0, t1, txt) in enumerate(cues[:14]):
+    # Overlay stage header during body only
+    filter_parts.append(f"[0:v][3:v]overlay=0:0:enable='between(t,{intro_dur:.2f},{intro_dur + body_dur:.2f})'[vh]")
+    v_cur = "[vh]"
+    vo_delay_ms = int(intro_dur * 1000)
+
+    for idx, (t0, t1, txt) in enumerate(cues[:18]):
         sub_png = work / f"sub_{idx}.png"
         make_sub_overlay(sub_png, txt, accent)
-        in_idx = 3 + idx
+        in_idx = 4 + idx
         inputs += ["-i", str(sub_png)]
         v_next = f"[v{idx}]"
-        s_t = t0 + vo_offset
-        e_t = t1 + vo_offset
+        s_t = t0 + intro_dur
+        e_t = t1 + intro_dur
         filter_parts.append(f"{v_cur}[{in_idx}:v]overlay=0:0:enable='between(t,{s_t:.2f},{e_t:.2f})'{v_next}")
         v_cur = v_next
 
-    if not filter_parts:
-        filter_parts.append("[0:v]copy[vout]")
-        v_cur = "[vout]"
-
-    # Audio mix: voiceover delayed to vo_delay_ms + processed music ducked cleanly by voiceover via sidechaincompress
-    filter_parts.append(f"[1:a]adelay={vo_delay_ms}|{vo_delay_ms},apad=whole_dur=45,volume=1.15,asplit=2[vo_main][vo_sc]")
-    filter_parts.append(f"[2:a]volume=0.82[mus_in]")
-    filter_parts.append(f"[mus_in][vo_sc]sidechaincompress=threshold=0.025:ratio=6:attack=40:release=350[mus_duck]")
-    filter_parts.append(f"[vo_main][mus_duck]amix=inputs=2:duration=shortest:normalize=0[aout]")
+    fade_st = max(1.0, total_dur - 1.2)
+    filter_parts.append(f"[1:a]adelay={vo_delay_ms}|{vo_delay_ms},apad=whole_dur={total_dur:.2f},volume=1.18,asplit=2[vo_main][vo_sc]")
+    filter_parts.append(f"[2:a]atrim=0:{total_dur:.2f},afade=t=out:st={fade_st:.2f}:d=1.1,volume=0.82[mus_in]")
+    filter_parts.append("[mus_in][vo_sc]sidechaincompress=threshold=0.025:ratio=6:attack=40:release=350[mus_duck]")
+    filter_parts.append("[vo_main][mus_duck]amix=inputs=2:duration=first:normalize=0[aout]")
 
     cmd = [
         "ffmpeg", "-y", *inputs,
         "-filter_complex", ";".join(filter_parts),
         "-map", v_cur, "-map", "[aout]",
+        "-t", f"{total_dur:.2f}",
         "-c:v", "libx264", "-profile:v", "main", "-preset", "fast", "-pix_fmt", "yuv420p",
-        "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest",
+        "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
         str(out_mp4),
     ]
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    print(f"Edited {out_mp4.name} ({out_mp4.stat().st_size // 1024} KB)")
+    print(f"Edited 9:16 {out_mp4.name} ({total_dur:.1f}s, VO={vo_dur:.1f}s, {out_mp4.stat().st_size // 1024} KB)")
 
 
 def main():
@@ -264,7 +314,7 @@ def main():
     for slug in ("tape-echo", "phosphor-drift", "cosmic-rays", "one-ring"):
         for vid_key in ("video_1", "video_2"):
             edit_one(slug, vid_key, scripts[slug][vid_key])
-    print("All 8 edited videos rendered successfully!")
+    print("All 8 vertical TikTok videos rendered successfully!")
 
 
 if __name__ == "__main__":

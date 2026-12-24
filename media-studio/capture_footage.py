@@ -168,16 +168,16 @@ def tape_echo_aroll(b):
 def phosphor_aroll(b):
     for fx, fy in [(0.54, 0.23), (0.70, 0.23), (0.87, 0.23), (0.87, 0.17), (0.54, 0.17)]:
         click_rel(b, fx, fy)  # Cycle Lissajous, 3D Cube, 3D Torus, Hilbert, Vibe Scene
-        time.sleep(1.8)
+        time.sleep(2.2)
     for fx in (0.64, 0.77, 0.89, 0.51):
         click_rel(b, fx, 0.30)  # Cycle Worship, Christmas, Rock, Auto
-        time.sleep(1.4)
+        time.sleep(1.5)
     drag_rel(b, 0.51, 0.46, 0.51, 0.39)  # Morph
-    time.sleep(1.0)
+    time.sleep(1.2)
     drag_rel(b, 0.64, 0.46, 0.64, 0.39)  # Flow/Drift
-    time.sleep(1.0)
+    time.sleep(1.2)
     drag_rel(b, 0.77, 0.46, 0.77, 0.40)  # X Ratio
-    time.sleep(1.0)
+    time.sleep(1.2)
     drag_rel(b, 0.51, 0.67, 0.51, 0.60)  # Phase
     time.sleep(1.2)
     drag_rel(b, 0.65, 0.94, 0.82, 0.94)  # Scope Morph slider
@@ -208,21 +208,20 @@ def cosmic_aroll(b):
 
 
 def one_ring_aroll(b):
+    # Ensure we aren't on CrashErrorBoundary if left over, then walk through Show Mode, cues, Preflight, Settings, AI Assistant
     for fx, fy in [(0.05, 0.14), (0.11, 0.14), (0.17, 0.14), (0.05, 0.19)]:
         click_rel(b, fx, fy)  # Service sections
-        time.sleep(1.3)
+        time.sleep(1.6)
     click_rel(b, 0.88, 0.07)  # Toggle Show Mode / Show Builder
-    time.sleep(2.5)
+    time.sleep(3.0)
     click_rel(b, 0.72, 0.07)  # Preflight
-    time.sleep(2.5)
+    time.sleep(3.0)
     click_rel(b, 0.79, 0.07)  # Settings
-    time.sleep(2.5)
-    click_rel(b, 0.65, 0.07)  # Remote
-    time.sleep(2.2)
+    time.sleep(3.0)
     click_rel(b, 0.94, 0.07)  # Back to Show Mode
-    time.sleep(1.8)
+    time.sleep(2.5)
     click_rel(b, 0.21, 0.07)  # AI Assistant drawer
-    time.sleep(2.0)
+    time.sleep(2.5)
     click_rel(b, 0.21, 0.07)  # Close drawer
 
 
@@ -266,7 +265,7 @@ def main():
             [
                 ("program_monitor", (0.72, 0.18, 0.27, 0.56), lambda b: time.sleep(4.5)),
                 ("cue_slides", (0.25, 0.10, 0.47, 0.72), lambda b: (click_rel(b, 0.05, 0.14), time.sleep(1.8), click_rel(b, 0.11, 0.14))),
-                ("topbar_nav", (0.01, 0.04, 0.98, 0.12), lambda b: (click_rel(b, 0.72, 0.07), time.sleep(1.8), click_rel(b, 0.79, 0.07), time.sleep(1.8), click_rel(b, 0.94, 0.07))),
+                ("topbar_nav", (0.01, 0.03, 0.98, 0.10), lambda b: (click_rel(b, 0.72, 0.07), time.sleep(1.8), click_rel(b, 0.79, 0.07), time.sleep(1.8), click_rel(b, 0.94, 0.07))),
             ],
         )
 
