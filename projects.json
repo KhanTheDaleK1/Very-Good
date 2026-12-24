@@ -16,7 +16,7 @@
       "name": "Tape Echo",
       "status": "Under Construction",
       "statusClass": "status-dev",
-      "version": "In Active Labs",
+      "version": "v23.12.2026-1947",
       "description": "20-head virtual tape loop with physics-modeled mechanical instability. C++23 DSP engine based on legendary hardware.",
       "tags": ["JUCE 8", "METAL ACCELERATED"],
       "color": "amber-500",

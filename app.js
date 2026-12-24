@@ -97,8 +97,11 @@ async function loadProjects() {
             const serialSuffix = idText.substring(0, 3).toUpperCase();
             const isReleased = project.statusClass === 'status-released';
 
-            // Card shell
+            // Card shell (Keyboard accessibility)
             const shell = createEl('div', 'wood-texture p-1 border-4 border-zinc-950 rounded-lg');
+            shell.setAttribute('tabindex', '0');
+            shell.setAttribute('role', 'region');
+            shell.setAttribute('aria-label', `Project: ${project.name}`);
             const panel = createEl('div', 'bg-[#0a0a0a] p-10 h-full relative');
             shell.appendChild(panel);
 
