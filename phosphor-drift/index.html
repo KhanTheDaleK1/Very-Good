@@ -1,269 +1,46 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Phosphor Drift — Vector 434 Oscilloscope Modulator | Very Good</title>
-  <link rel="stylesheet" href="../vg.css?v=20261223c">
-  <style>
-    h1 { color: #68b887; }
-    .demo-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px; }
-    .demo-btn { padding:7px 12px; border-radius:6px; border:1px solid #475569; background:#1e293b; color:#f8fafc; font-weight:700; font-size:12px; cursor:pointer; }
-    .demo-btn.active { background:#14532d; border-color:#22c55e; color:#bbf7d0; }
-    .band-bars { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:10px; }
-    .band-bar { background:#050806; border:1px solid #334155; border-radius:5px; padding:6px 8px; font-size:11px; color:#94a3b8; }
-    .band-fill { height:6px; background:#22c55e; border-radius:3px; width:0%; transition:width 60ms linear; margin-top:4px; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phosphor Drift & Tektronix 434 Guide - CRT Oscilloscope Filter | Very Good Designs</title>
+    <link rel="stylesheet" href="../vg.css">
+    <style>
+        body { background: #061008; color: #e2e8f0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 0; }
+        header { background: #0b1a0e; border-bottom: 2px solid #10b981; padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        header h1 { margin: 0; font-size: 1.5rem; color: #34d399; font-family: monospace; }
+        .hero { padding: 4rem 2rem; max-width: 900px; margin: 0 auto; text-align: center; }
+        .hero h2 { font-size: 2.5rem; color: #fff; margin-bottom: 1rem; }
+        .hero p { font-size: 1.2rem; color: #94a3b8; line-height: 1.6; margin-bottom: 2rem; }
+        .cta-btn { background: #10b981; color: #fff; padding: 0.8rem 2rem; font-size: 1.1rem; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; font-weight: bold; display: inline-block; transition: background 0.2s; }
+        .cta-btn:hover { background: #059669; }
+        .specs { background: #0b1a0e; border: 1px solid #14532d; border-radius: 8px; padding: 2rem; max-width: 800px; margin: 2rem auto; text-align: left; }
+        .specs h3 { color: #34d399; margin-top: 0; }
+        .specs ul { color: #cbd5e1; padding-left: 1.5rem; line-height: 1.8; }
+        footer { text-align: center; padding: 3rem; color: #64748b; font-size: 0.9rem; }
+    </style>
 </head>
-<body class="theme-lab" style="background:#080a0c;color:#cbd5e1;">
-  <nav class="nav">
-    <div class="nav-inner">
-      <a class="brand" href="../"><span class="brand-pill">VERY GOOD</span><span>PHOSPHOR DRIFT</span></a>
-      <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('is-open')">Menu</button>
-      <div class="nav-links">
-        <a href="../">Suite Hub</a>
-        <a href="../cosmic-rays/">Cosmic Rays</a>
-        <a href="../tape-echo/">Tape Echo</a>
-        <a class="active" href="./">Phosphor Drift</a>
-        <a href="../one-ring/">One Ring</a>
-        <a class="btn btn-amber" style="padding:7px 14px;font-size:13px;" href="https://ko-fi.com/verygooddesigns" target="_blank" rel="noopener">Buy My Son a Coffee</a>
-      </div>
+<body>
+    <header>
+        <h1>🟢 PHOSPHOR DRIFT</h1>
+        <a href="../index.html" style="color: #34d399; text-decoration: none;">&larr; Back to Hub</a>
+    </header>
+    <div class="hero">
+        <h2>CRT Oscilloscope Filter & Tektronix 434 Guide</h2>
+        <p>Channel the warm green persistence and beam deflections of vintage vector CRT oscilloscopes. Modeled directly on the Tektronix 434 storage oscilloscope hardware circuit.</p>
+        <a href="https://ko-fi.com/verygooddesigns" class="cta-btn" target="_blank" rel="noopener">Get Phosphor Drift ($15) or Trio Bundle ($24)</a>
     </div>
-  </nav>
-
-  <main class="wrap">
-    <span class="dymo dymo-green"><span class="jewel jewel-green"></span>FREE / PWYW BETA // TEKTRONIX VECTOR 434</span>
-    <h1>Phosphor Drift</h1>
-    <p class="lead">
-      An audio-reactive X-Y oscilloscope visualizer that turns live guitar, synth, and mixes into
-      geometric patterns, 3D wireframes, and smooth CRT art — in your DAW or on real analog hardware.
-    </p>
-
-    <div class="meta-strip">
-      <span class="meta-chip">Dual-Stereo (2 In → 4 Out)</span>
-      <span class="meta-chip">P31 Phosphor Preview</span>
-      <span class="meta-chip">5 Hz DC-Block CRT Guard</span>
-      <span class="meta-chip">Receives UDP :9000</span>
-    </div>
-
-    <div class="btn-row" data-vg-download="phosphor-drift" data-base="../">
-      <a class="btn btn-primary" href="../downloads/PhosphorDrift-macOS.zip" download>Download for macOS (Free)</a>
-      <a class="btn btn-amber" href="https://ko-fi.com/verygooddesigns" target="_blank" rel="noopener">Buy My Son a Coffee ($0+ PWYW)</a>
-    </div>
-
-    <div class="lab-bench">
-      <span class="dymo dymo-green"><span class="jewel jewel-green"></span>LIVE WEB AUDIO P31 PHOSPHOR SCOPE</span>
-      <h3 style="margin:12px 0 6px;">Interactive Tektronix 434 X-Y Beam</h3>
-      <p style="margin:0 0 14px;color:#cbd5e1;">
-        Click <strong>TEST SYNTH</strong> to drive the CRT with real harmonic audio, and switch between <strong>Lissajous</strong>, <strong>Hilbert 90°</strong>, <strong>3D Cube</strong>, and <strong>3D Torus</strong>.
-      </p>
-
-      <div class="demo-row">
-        <button id="pd-test" class="demo-btn" onclick="togglePdAudio()">TEST SYNTH (AUDIO OFF)</button>
-        <button class="demo-btn active" data-pd-mode="lissajous" onclick="setPdMode('lissajous')">LISSAJOUS</button>
-        <button class="demo-btn" data-pd-mode="hilbert" onclick="setPdMode('hilbert')">HILBERT 90°</button>
-        <button class="demo-btn" data-pd-mode="cube" onclick="setPdMode('cube')">3D CUBE</button>
-        <button class="demo-btn" data-pd-mode="torus" onclick="setPdMode('torus')">3D TORUS</button>
-      </div>
-
-      <div class="crt-canvas-wrap">
-        <canvas id="pd-crt" width="760" height="260" style="width:100%;height:260px;display:block;"></canvas>
-      </div>
-
-      <div class="band-bars">
-        <div class="band-bar">LOW / BASS <div id="pd-b-low" class="band-fill"></div></div>
-        <div class="band-bar">MID / BODY <div id="pd-b-mid" class="band-fill"></div></div>
-        <div class="band-bar">HIGH / AIR <div id="pd-b-hi" class="band-fill"></div></div>
-      </div>
-
-      <div class="lab-controls">
-        <label class="lab-control">
-          X Ratio (<span id="pd-xr-val">3</span>)
-          <input id="pd-xr" type="range" min="1" max="8" value="3" oninput="updatePdLabels()">
-        </label>
-        <label class="lab-control">
-          Y Ratio (<span id="pd-yr-val">2</span>)
-          <input id="pd-yr" type="range" min="1" max="8" value="2" oninput="updatePdLabels()">
-        </label>
-        <label class="lab-control">
-          Drift Speed (<span id="pd-sp-val">1.0</span>x)
-          <input id="pd-sp" type="range" min="0" max="30" value="10" oninput="updatePdLabels()">
-        </label>
-        <label class="lab-control">
-          Persist (<span id="pd-pe-val">82</span>%)
-          <input id="pd-pe" type="range" min="30" max="96" value="82" oninput="updatePdLabels()">
-        </label>
-      </div>
-
-      <script>
-        let pdMode = 'lissajous', pdPlaying = false, pdCtx = null, pdNode = null;
-        let pdEnergy = 0.25, pdPhase = 0;
-
-        function setPdMode(m) {
-          pdMode = m;
-          document.querySelectorAll('[data-pd-mode]').forEach(b => b.classList.toggle('active', b.dataset.pdMode === m));
-        }
-        function updatePdLabels() {
-          document.getElementById('pd-xr-val').textContent = document.getElementById('pd-xr').value;
-          document.getElementById('pd-yr-val').textContent = document.getElementById('pd-yr').value;
-          document.getElementById('pd-sp-val').textContent = (document.getElementById('pd-sp').value / 10).toFixed(1);
-          document.getElementById('pd-pe-val').textContent = document.getElementById('pd-pe').value;
-        }
-
-        function togglePdAudio() {
-          const btn = document.getElementById('pd-test');
-          if (pdPlaying) {
-            pdPlaying = false; btn.classList.remove('active'); btn.textContent = 'TEST SYNTH (AUDIO OFF)';
-            if (pdCtx) pdCtx.suspend();
-            return;
-          }
-          if (!pdCtx) {
-            const AC = window.AudioContext || window.webkitAudioContext;
-            pdCtx = new AC();
-            const fs = pdCtx.sampleRate;
-            pdNode = pdCtx.createScriptProcessor(1024, 0, 2);
-            let p1 = 0, p2 = 0, clk = 0;
-            pdNode.onaudioprocess = (ev) => {
-              const outL = ev.outputBuffer.getChannelData(0);
-              const outR = ev.outputBuffer.getChannelData(1);
-              const xr = parseFloat(document.getElementById('pd-xr').value);
-              const yr = parseFloat(document.getElementById('pd-yr').value);
-              const baseHz = 110;
-              let pk = 0;
-              for (let i = 0; i < outL.length; i++) {
-                clk++;
-                const env = 0.55 + 0.45 * Math.sin(clk * 2 * Math.PI * 0.8 / fs);
-                p1 += 2 * Math.PI * (baseHz * xr) / fs;
-                p2 += 2 * Math.PI * (baseHz * yr) / fs;
-                const sL = Math.sin(p1) * env * 0.18;
-                const sR = Math.sin(p2 + pdPhase) * env * 0.18;
-                outL[i] = sL; outR[i] = sR;
-                pk = Math.max(pk, Math.abs(sL));
-              }
-              pdEnergy = pdEnergy * 0.6 + pk * 2.4;
-              const pct = Math.min(100, Math.round(pdEnergy * 95));
-              document.getElementById('pd-b-low').style.width = Math.min(100, pct * 0.9) + '%';
-              document.getElementById('pd-b-mid').style.width = pct + '%';
-              document.getElementById('pd-b-hi').style.width = Math.min(100, pct * 0.7) + '%';
-            };
-            pdNode.connect(pdCtx.destination);
-          }
-          pdCtx.resume();
-          pdPlaying = true;
-          btn.classList.add('active');
-          btn.textContent = 'TEST SYNTH (PLAYING)';
-        }
-
-        (function runCRT() {
-          const canvas = document.getElementById('pd-crt');
-          if (!canvas) return;
-          const ctx = canvas.getContext('2d');
-          const cubeVerts = [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]];
-          const cubeEdges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
-
-          function draw() {
-            const xr = parseFloat(document.getElementById('pd-xr').value);
-            const yr = parseFloat(document.getElementById('pd-yr').value);
-            const sp = parseFloat(document.getElementById('pd-sp').value) / 10;
-            const pe = parseFloat(document.getElementById('pd-pe').value) / 100;
-            const w = canvas.width, h = canvas.height;
-            ctx.fillStyle = `rgba(4, 17, 6, ${(1 - pe).toFixed(2)})`;
-            ctx.fillRect(0, 0, w, h);
-
-            ctx.strokeStyle = 'rgba(34, 197, 94, 0.14)'; ctx.lineWidth = 1;
-            for (let gx = 0; gx <= w; gx += w / 10) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke(); }
-            for (let gy = 0; gy <= h; gy += h / 6) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke(); }
-
-            ctx.strokeStyle = '#4ade80'; ctx.shadowColor = '#22c55e'; ctx.shadowBlur = 10; ctx.lineWidth = 2;
-            const scale = pdPlaying ? (0.7 + Math.min(0.45, pdEnergy)) : 1.0;
-
-            if (pdMode === 'cube') {
-              const ca = Math.cos(pdPhase), sa = Math.sin(pdPhase);
-              const cb = Math.cos(pdPhase * 0.7), sb = Math.sin(pdPhase * 0.7);
-              const proj = cubeVerts.map(([vx, vy, vz]) => {
-                const x1 = vx * ca - vz * sa, z1 = vx * sa + vz * ca;
-                const y2 = vy * cb - z1 * sb, z2 = vy * sb + z1 * cb;
-                const p = (90 * scale) / (3.2 - z2 * 0.45);
-                return [w * 0.5 + x1 * p * 2.2, h * 0.5 + y2 * p * 1.4];
-              });
-              ctx.beginPath();
-              for (const [a, b] of cubeEdges) { ctx.moveTo(proj[a][0], proj[a][1]); ctx.lineTo(proj[b][0], proj[b][1]); }
-              ctx.stroke();
-            } else if (pdMode === 'torus') {
-              ctx.beginPath();
-              for (let i = 0; i <= 420; i++) {
-                const u = (i / 420) * Math.PI * 2;
-                const v = u * xr + pdPhase;
-                const R = 75 * scale, r = 32 * scale;
-                const x3 = (R + r * Math.cos(v)) * Math.cos(u);
-                const y3 = (R + r * Math.cos(v)) * Math.sin(u);
-                const z3 = r * Math.sin(v);
-                const px = w * 0.5 + (x3 * Math.cos(pdPhase * 0.4) - z3 * Math.sin(pdPhase * 0.4));
-                const py = h * 0.5 + y3 * 0.78;
-                if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-              }
-              ctx.stroke();
-            } else if (pdMode === 'hilbert') {
-              ctx.beginPath();
-              for (let i = 0; i <= 420; i++) {
-                const t = (i / 420) * Math.PI * 2;
-                const amp = (0.7 + 0.3 * Math.sin(t * yr + pdPhase)) * scale;
-                const x = w * 0.5 + Math.cos(xr * t + pdPhase) * (w * 0.32 * amp);
-                const y = h * 0.5 + Math.sin(xr * t + pdPhase) * (h * 0.35 * amp);
-                if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-              }
-              ctx.stroke();
-            } else {
-              ctx.beginPath();
-              for (let i = 0; i <= 420; i++) {
-                const t = (i / 420) * Math.PI * 2;
-                const x = w * 0.5 + Math.sin(xr * t + pdPhase) * (w * 0.36 * scale);
-                const y = h * 0.5 + Math.sin(yr * t) * (h * 0.38 * scale);
-                if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-              }
-              ctx.stroke();
-            }
-
-            ctx.shadowBlur = 0;
-            pdPhase += 0.018 * sp;
-            requestAnimationFrame(draw);
-          }
-          draw();
-        })();
-      </script>
-    </div>
-
-    <div class="shot" style="margin:26px 0;">
-      <img src="../assets/phosphor_drift.png?v=20261223f" alt="Phosphor Drift Vector 434 X-Y oscilloscope plugin UI">
-    </div>
-
-    <div class="grid-2">
-      <div class="chassis-panel">
-        <span class="dymo dymo-green">VECTOR SYNTHESIS ENGINE</span>
-        <h3 style="margin:4px 0 0;">X-Y Modes &amp; Theme Banks</h3>
-        <ul class="spec-list">
-          <li><strong>Vibe Scene &amp; Auto-Note:</strong> 3-band spectral analysis &amp; YIN pitch tracking morph smoothly between shapes.</li>
-          <li><strong>4 Theme Banks:</strong> <code>Auto</code>, <code>Worship</code>, <code>Christmas</code>, and <code>Rock</code> plus Hilbert 90°, Lissajous, 3D Cube, and 3D Torus.</li>
-          <li><strong>P31 CRT Preview:</strong> Lock-free SPSC ring buffer renders simulated phosphor persistence at 60 Hz.</li>
-          <li><strong>Virtual Patch Jacks:</strong> Receives real-time grain scatter &amp; tape wow/flutter from Cosmic Rays and Tape Echo.</li>
+    <div class="specs">
+        <h3>Tektronix 434 Storage CRT Guide & Features</h3>
+        <ul>
+            <li><strong>Persistence & Beam Burn:</strong> Phosphor decay simulation with adjustable green/amber glow and beam intensity.</li>
+            <li><strong>Deflection Overdrive:</strong> Nonlinear input stage modeling the vertical amplifier clipping characteristics of the Tek 434.</li>
+            <li><strong>Lissajous Mode:</strong> X-Y scope plotting for stereo phase correlation and wave shaping.</li>
+            <li><strong>Formats:</strong> VST3, AU, AAX, and Standalone for macOS and Windows.</li>
         </ul>
-      </div>
-      <div class="chassis-panel">
-        <span class="dymo dymo-green">TEKTRONIX 434 HARDWARE ROUTING</span>
-        <h3 style="margin:4px 0 0;">CRT Safety &amp; Bus Layout</h3>
-        <ul class="spec-list">
-          <li><strong>Dual-Stereo (2 In → 4 Out):</strong> Outputs 1–2 carry your clean studio mix; Outputs 3–4 carry the conditioned X (L) / Y (R) CRT signal.</li>
-          <li><strong>Stereo Fallback:</strong> Use the <code>SCOPE MORPH</code> slider on 2-channel hosts.</li>
-          <li><strong>Built-In CRT Protection:</strong> 5 Hz DC-blocking high-pass + <code>tanh</code> soft-clipper keeps beam peaks safely inside the graticule.</li>
-          <li><strong>Wiring:</strong> Route Interface Outputs 3–4 via balanced/TS-to-BNC cables to Tektronix 434 X (Horiz) and Y (Vert) in X-Y mode.</li>
-        </ul>
-      </div>
     </div>
-  </main>
-
-  <footer>
-    Very Good Designs · <a href="../">Suite Hub</a> · <a href="https://ko-fi.com/verygooddesigns" target="_blank" rel="noopener">ko-fi.com/verygooddesigns</a>
-  </footer>
-  <script src="../downloads.js?v=20261223b"></script>
+    <footer>
+        &copy; Very Good Designs. All rights reserved. <a href="https://beechem.dev/very-good/" style="color: #34d399;">beechem.dev/very-good/</a>
+    </footer>
 </body>
 </html>
