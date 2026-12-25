@@ -10,12 +10,17 @@
         @media (max-width: 720px) {
             header { flex-direction: column; gap: 1rem; padding: 1rem; }
             header nav a { padding: 1rem; display: block; }
+            .hero h2 { font-size: 1.8rem; }
+            .hero p { text-align: left; }
+            .hero { padding: 2rem 1rem !important; }
         }
         header h1 { margin: 0; font-size: 1.5rem; color: #34d399; font-family: monospace; }
         .hero { padding: 4rem 2rem; max-width: 900px; margin: 0 auto; text-align: center; }
         .hero h2 { font-size: 2.5rem; color: #fff; margin-bottom: 1rem; }
         .hero p { font-size: 1.2rem; color: #cbd5e1; line-height: 1.6; margin-bottom: 2rem; }
         .hero img { max-width: 100%; height: auto; margin: 0 auto 2rem; border-radius: 8px; border: 1px solid #222933; }
+        .zoomable { cursor: zoom-in; transition: transform 0.2s; }
+        .zoomable:hover { transform: scale(1.02); }
         .cta-btn { background: #10b981; color: #fff; padding: 0.8rem 2rem; font-size: 1.1rem; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; font-weight: bold; display: inline-flex; align-items: center; justify-content: center; transition: background 0.2s; min-width: 48px; min-height: 48px; }
         .cta-btn:hover { background: #059669; }
         .specs { background: #0b1a0e; border: 1px solid #14532d; border-radius: 8px; padding: 2rem; max-width: 800px; margin: 2rem auto; text-align: left; }
@@ -35,7 +40,7 @@
     </header>
     <div class="hero" style="padding: 6rem 2rem;">
         <h2>CRT Oscilloscope Filter & Tektronix 434 Guide</h2>
-        <img src="../assets/phosphor_drift.png?v=20261224b" alt="Phosphor Drift X-Y oscilloscope modulator UI">
+        <img src="assets/phosphor_drift.png?v=20261224b" alt="Phosphor Drift X-Y oscilloscope modulator UI" class="zoomable">
         <p>Channel the warm green persistence and beam deflections of vintage vector CRT oscilloscopes. Modeled directly on the Tektronix 434 storage oscilloscope hardware circuit.</p>
         <a href="https://ko-fi.com/verygooddesigns" class="cta-btn" target="_blank" rel="noopener">Get Phosphor Drift ($15) or Trio Bundle ($24)</a>
     </div>
@@ -51,5 +56,32 @@
     <footer>
         &copy; Very Good Designs. All rights reserved. <a href="https://beechem.dev/very-good/" style="color: #34d399;">beechem.dev/very-good/</a>
     </footer>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const overlay = document.createElement('div');
+        overlay.className = 'lightbox-overlay';
+        const img = document.createElement('img');
+        overlay.appendChild(img);
+        document.body.appendChild(overlay);
+
+        document.querySelectorAll('.zoomable').forEach(zoomableImg => {
+            zoomableImg.addEventListener('click', () => {
+                img.src = zoomableImg.src;
+                img.alt = zoomableImg.alt;
+                overlay.classList.add('active');
+            });
+        });
+
+        overlay.addEventListener('click', () => {
+            overlay.classList.remove('active');
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && overlay.classList.contains('active')) {
+                overlay.classList.remove('active');
+            }
+        });
+    });
+    </script>
 </body>
 </html>
