@@ -1,5 +1,5 @@
 {
-  "version": "23.12.2026-1955",
+  "version": "24.12.2026-2109",
   "url": "https://beechem.dev/very-good/tape-echo/",
-  "notes": "Fixed >10s looper delay line re-prepare limit and direct loopReturn monitoring so 12s-60s loops repeat at exact duration."
+  "notes": "Unified header badge with illuminated Very Good hexagon crest and VERY GOOD - TAPE ECHO nameplate."
 }
