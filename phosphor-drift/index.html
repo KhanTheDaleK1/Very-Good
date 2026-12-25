@@ -40,8 +40,17 @@
     </header>
     <div class="hero" style="padding: 6rem 2rem;">
         <h2>CRT Oscilloscope Filter & Tektronix 434 Guide</h2>
-        <img src="assets/phosphor_drift.png?v=20261224b" alt="Phosphor Drift X-Y oscilloscope modulator UI" class="zoomable">
+        <img src="../assets/phosphor_drift.png?v=20261224b" alt="Phosphor Drift X-Y oscilloscope modulator UI" class="zoomable">
         <p>Channel the warm green persistence and beam deflections of vintage vector CRT oscilloscopes. Modeled directly on the Tektronix 434 storage oscilloscope hardware circuit.</p>
+        
+        <div class="audio-player">
+            <h4>Live Demo: Phosphor Decay</h4>
+            <audio controls preload="none">
+                <source src="../assets/audio/phosphor_drift_demo.mp3" type="audio/mpeg">
+                <div class="fallback">Your browser does not support the audio element.</div>
+            </audio>
+        </div>
+
         <a href="https://ko-fi.com/verygooddesigns" class="cta-btn" target="_blank" rel="noopener">Get Phosphor Drift ($15) or Trio Bundle ($24)</a>
     </div>
     <div class="specs" style="margin: 4rem auto;">
@@ -72,8 +81,10 @@
             });
         });
 
-        overlay.addEventListener('click', () => {
-            overlay.classList.remove('active');
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) {
+                overlay.classList.remove('active');
+            }
         });
 
         document.addEventListener('keydown', (e) => {
