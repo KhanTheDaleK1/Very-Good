@@ -3,49 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Phosphor Drift & Tektronix 434 Guide - CRT Oscilloscope Filter | Very Good Designs</title>
+    <title>Phosphor Drift &amp; Tektronix 434 Guide - CRT Oscilloscope Filter | Very Good Designs</title>
     <link rel="stylesheet" href="../vg.css">
-    <style>
+        <style>
         header { background: #0b1a0e; border-bottom: 2px solid #10b981; padding: 1.5rem; display: flex; justify-content: space-between; align-items: center; }
         @media (max-width: 720px) {
-            header { flex-direction: column; gap: 1rem; padding: 1rem; }
-            header nav a { padding: 1rem; display: block; }
-            .hero h2 { font-size: 1.8rem; }
-            .hero p { text-align: left; }
-            .hero { padding: 2rem 1rem !important; }
+            header { flex-direction: column; padding: 1.5rem; gap: 1rem; }
+            .hero { padding: 3rem 1rem !important; }
         }
         header h1 { margin: 0; font-size: 1.5rem; color: #34d399; font-family: monospace; }
         .hero { padding: 4rem 2rem; max-width: 900px; margin: 0 auto; text-align: center; }
-        .hero h2 { font-size: 2.5rem; color: #fff; margin-bottom: 1rem; }
-        .hero p { font-size: 1.2rem; color: #cbd5e1; line-height: 1.6; margin-bottom: 2rem; }
+        .hero h2 { font-size: 2.5rem; color: #ffffff; margin-bottom: 1rem; }
+        .hero p { font-size: 1.2rem; color: #e2e8f0; line-height: 1.6; margin-bottom: 2rem; }
         .hero img { max-width: 100%; height: auto; margin: 0 auto 2rem; border-radius: 8px; border: 1px solid #222933; }
         .zoomable { cursor: zoom-in; transition: transform 0.2s; }
         .zoomable:hover { transform: scale(1.02); }
         .cta-btn { background: #10b981; color: #fff; padding: 0.8rem 2rem; font-size: 1.1rem; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; font-weight: bold; display: inline-flex; align-items: center; justify-content: center; transition: background 0.2s; min-width: 48px; min-height: 48px; }
         .cta-btn:hover { background: #059669; }
-        .specs { background: #0b1a0e; border: 1px solid #14532d; border-radius: 8px; padding: 2rem; max-width: 800px; margin: 2rem auto; text-align: left; }
-        .specs h3 { color: #34d399; margin-top: 0; }
-        .specs ul { color: #cbd5e1; padding-left: 1.5rem; line-height: 1.8; }
-        footer { text-align: center; padding: 3rem; color: #cbd5e1; font-size: 1rem; }
+        .specs { background: #0b1a0e; border: 1px solid #14532d; border-radius: 8px; padding: 2rem; max-width: 800px; margin: 2rem auto; text-align: left; color: #e2e8f0; }
+        .specs h3 { color: #6ee7b7; margin-top: 0; }
+        .specs ul { color: #e2e8f0; padding-left: 1.5rem; line-height: 1.8; }
+        footer { text-align: center; padding: 3rem; color: #e2e8f0; font-size: 1rem; }
         footer a { color: #34d399; padding: 10px; display: inline-block; min-width: 48px; min-height: 48px; }
-
+        .audio-player { background: #050d08; border: 1px solid #14532d; padding: 1.5rem; border-radius: 6px; margin: 2rem 0; text-align: left; }
+        .audio-player h4 { margin: 0 0 1rem 0; color: #34d399; font-family: monospace; display: flex; align-items: center; gap: 0.5rem; }
+        .audio-player audio { width: 100%; }
+        .lightbox-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.9); display: flex; align-items: center; justify-content: center; z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+        .lightbox-overlay.active { opacity: 1; pointer-events: auto; }
+        .lightbox-overlay img { max-width: 90vw; max-height: 90vh; border-radius: 4px; border: 2px solid #10b981; }
     </style>
 </head>
 <body>
     <header>
         <h1>🟢 PHOSPHOR DRIFT</h1>
         <nav>
-            <a href="../index.html" style="color: #34d399; text-decoration: none;">&larr; Back to Hub</a>
+            <a href="../index.html" style="color: #34d399; text-decoration: none; min-width: 48px; min-height: 48px; display: inline-flex; align-items: center;">&larr; Back to Hub</a>
         </nav>
     </header>
     <div class="hero" style="padding: 6rem 2rem;">
-        <h2>CRT Oscilloscope Filter & Tektronix 434 Guide</h2>
-        <img src="../assets/phosphor_drift.png?v=20261224b" alt="Phosphor Drift X-Y oscilloscope modulator UI" class="zoomable">
-        <p>Channel the warm green persistence and beam deflections of vintage vector CRT oscilloscopes. Modeled directly on the Tektronix 434 storage oscilloscope hardware circuit.</p>
+        <h2>CRT Oscilloscope Filter &amp; Tektronix 434 Guide</h2>
+        <div style="width: 100%; padding-bottom: 10px; padding-right: 20px;">
+            <img src="../assets/phosphor_drift.png" alt="Phosphor Drift X-Y oscilloscope modulator UI" class="zoomable" style="max-width: 100%; height: auto;">
+        </div>
+        <p style="color: #e2e8f0; font-size: 1.2rem; line-height: 1.6; margin-bottom: 2rem;">Channel the warm green persistence and beam deflections of vintage vector CRT oscilloscopes. Modeled directly on the Tektronix 434 storage oscilloscope hardware circuit.</p>
         
         <div class="audio-player">
-            <h4>Live Demo: Phosphor Decay</h4>
-            <audio controls preload="none">
+            <h4><span style="color:#10b981;">●</span> Live Demo: Phosphor Decay</h4>
+            <audio controls preload="none" aria-label="Phosphor Drift demo audio">
                 <source src="../assets/audio/phosphor_drift_demo.mp3" type="audio/mpeg">
                 <div class="fallback">Your browser does not support the audio element.</div>
             </audio>
@@ -53,13 +57,14 @@
 
         <a href="https://ko-fi.com/verygooddesigns" class="cta-btn" target="_blank" rel="noopener">Get Phosphor Drift ($15) or Trio Bundle ($24)</a>
     </div>
-    <div class="specs" style="margin: 4rem auto;">
-        <h3>Tektronix 434 Storage CRT Guide & Features</h3>
-        <ul>
-            <li><strong>Persistence & Beam Burn:</strong> Phosphor decay simulation with adjustable green/amber glow and beam intensity.</li>
-            <li><strong>Deflection Overdrive:</strong> Nonlinear input stage modeling the vertical amplifier clipping characteristics of the Tek 434.</li>
-            <li><strong>Lissajous Mode:</strong> X-Y scope plotting for stereo phase correlation and wave shaping.</li>
-            <li><strong>Formats:</strong> VST3, AU, AAX, and Standalone for macOS and Windows.</li>
+        <div class="specs" style="margin: 4rem auto; color: #e2e8f0;">
+            <h3 style="color: #6ee7b7;">Tektronix 434 Storage CRT Guide &amp; Features</h3>
+            <ul style="color: #e2e8f0; padding-left: 1.5rem; line-height: 1.8;">
+
+            <li style="margin-bottom: 0.5rem;"><strong>Persistence &amp; Beam Burn:</strong> Phosphor decay simulation with adjustable green/amber glow and beam intensity.</li>
+            <li style="margin-bottom: 0.5rem;"><strong>Deflection Overdrive:</strong> Nonlinear input stage modeling the vertical amplifier clipping characteristics of the Tek 434.</li>
+            <li style="margin-bottom: 0.5rem;"><strong>Lissajous Mode:</strong> X-Y scope plotting for stereo phase correlation and wave shaping.</li>
+            <li style="margin-bottom: 0.5rem;"><strong>Formats:</strong> VST3, AU, AAX, and Standalone for macOS and Windows.</li>
         </ul>
     </div>
     <footer>
